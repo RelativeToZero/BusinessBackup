@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VaultBridge.Client/VaultBridge.Client.csproj" />
+    <Project Path="src/VaultBridge.Core/VaultBridge.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VaultBridge.Core.Tests/VaultBridge.Core.Tests.csproj" />
+  </Folder>
+</Solution>

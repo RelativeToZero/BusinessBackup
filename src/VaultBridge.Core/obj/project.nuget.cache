@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "V2bH+XAEbbE=",
+  "success": true,
+  "projectFilePath": "/home/bizkit/Documents/SystemProject/Project/VaultBridge/src/VaultBridge.Core/VaultBridge.Core.csproj",
+  "expectedPackageFiles": [
+    "/home/bizkit/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.12/microsoft.aspnetcore.app.ref.10.0.12.nupkg.sha512"
+  ],
+  "logs": []
+}
