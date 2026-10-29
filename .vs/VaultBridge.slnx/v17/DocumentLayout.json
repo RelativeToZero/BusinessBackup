@@ -1,0 +1,137 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8BEC20CE-E95A-A642-CFC5-34F960506F64}|src\\VaultBridge.Client\\VaultBridge.Client.csproj|c:\\users\\usuario\\documents\\github\\businessbackup\\src\\vaultbridge.client\\app.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
+      "RelativeMoniker": "D:0:0:{8BEC20CE-E95A-A642-CFC5-34F960506F64}|src\\VaultBridge.Client\\VaultBridge.Client.csproj|solutionrelative:src\\vaultbridge.client\\app.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32E277F3-4DF8-E049-554B-8593B8C2896C}|src\\VaultBridge.Core\\VaultBridge.Core.csproj|c:\\users\\usuario\\documents\\github\\businessbackup\\src\\vaultbridge.core\\vaultbridge.core.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{32E277F3-4DF8-E049-554B-8593B8C2896C}|src\\VaultBridge.Core\\VaultBridge.Core.csproj|solutionrelative:src\\vaultbridge.core\\vaultbridge.core.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BEC20CE-E95A-A642-CFC5-34F960506F64}|src\\VaultBridge.Client\\VaultBridge.Client.csproj|c:\\users\\usuario\\documents\\github\\businessbackup\\src\\vaultbridge.client\\vaultbridge.client.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{8BEC20CE-E95A-A642-CFC5-34F960506F64}|src\\VaultBridge.Client\\VaultBridge.Client.csproj|solutionrelative:src\\vaultbridge.client\\vaultbridge.client.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BEC20CE-E95A-A642-CFC5-34F960506F64}|src\\VaultBridge.Client\\VaultBridge.Client.csproj|c:\\users\\usuario\\documents\\github\\businessbackup\\src\\vaultbridge.client\\views\\mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
+      "RelativeMoniker": "D:0:0:{8BEC20CE-E95A-A642-CFC5-34F960506F64}|src\\VaultBridge.Client\\VaultBridge.Client.csproj|solutionrelative:src\\vaultbridge.client\\views\\mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32E277F3-4DF8-E049-554B-8593B8C2896C}|src\\VaultBridge.Core\\VaultBridge.Core.csproj|c:\\users\\usuario\\documents\\github\\businessbackup\\src\\vaultbridge.core\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32E277F3-4DF8-E049-554B-8593B8C2896C}|src\\VaultBridge.Core\\VaultBridge.Core.csproj|solutionrelative:src\\vaultbridge.core\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BEC20CE-E95A-A642-CFC5-34F960506F64}|src\\VaultBridge.Client\\VaultBridge.Client.csproj|c:\\users\\usuario\\documents\\github\\businessbackup\\src\\vaultbridge.client\\app.axaml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{8BEC20CE-E95A-A642-CFC5-34F960506F64}|src\\VaultBridge.Client\\VaultBridge.Client.csproj|solutionrelative:src\\vaultbridge.client\\app.axaml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BEC20CE-E95A-A642-CFC5-34F960506F64}|src\\VaultBridge.Client\\VaultBridge.Client.csproj|c:\\users\\usuario\\documents\\github\\businessbackup\\src\\vaultbridge.client\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8BEC20CE-E95A-A642-CFC5-34F960506F64}|src\\VaultBridge.Client\\VaultBridge.Client.csproj|solutionrelative:src\\vaultbridge.client\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "App.axaml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\src\\VaultBridge.Client\\App.axaml",
+              "RelativeDocumentMoniker": "src\\VaultBridge.Client\\App.axaml",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\src\\VaultBridge.Client\\App.axaml",
+              "RelativeToolTip": "src\\VaultBridge.Client\\App.axaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-10-29T07:43:40.841Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MainWindow.axaml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\src\\VaultBridge.Client\\Views\\MainWindow.axaml",
+              "RelativeDocumentMoniker": "src\\VaultBridge.Client\\Views\\MainWindow.axaml",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\src\\VaultBridge.Client\\Views\\MainWindow.axaml",
+              "RelativeToolTip": "src\\VaultBridge.Client\\Views\\MainWindow.axaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-10-29T07:42:55.927Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "VaultBridge.Core.csproj",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\src\\VaultBridge.Core\\VaultBridge.Core.csproj",
+              "RelativeDocumentMoniker": "src\\VaultBridge.Core\\VaultBridge.Core.csproj",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\src\\VaultBridge.Core\\VaultBridge.Core.csproj",
+              "RelativeToolTip": "src\\VaultBridge.Core\\VaultBridge.Core.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-10-29T07:14:50.117Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\src\\VaultBridge.Client\\Program.cs",
+              "RelativeDocumentMoniker": "src\\VaultBridge.Client\\Program.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\src\\VaultBridge.Client\\Program.cs",
+              "RelativeToolTip": "src\\VaultBridge.Client\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-29T07:14:48.657Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "App.axaml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\src\\VaultBridge.Client\\App.axaml",
+              "RelativeDocumentMoniker": "src\\VaultBridge.Client\\App.axaml",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\src\\VaultBridge.Client\\App.axaml",
+              "RelativeToolTip": "src\\VaultBridge.Client\\App.axaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-10-29T07:14:46.054Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "VaultBridge.Client.csproj",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\src\\VaultBridge.Client\\VaultBridge.Client.csproj",
+              "RelativeDocumentMoniker": "src\\VaultBridge.Client\\VaultBridge.Client.csproj",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\src\\VaultBridge.Client\\VaultBridge.Client.csproj",
+              "RelativeToolTip": "src\\VaultBridge.Client\\VaultBridge.Client.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-10-29T07:13:47.883Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\src\\VaultBridge.Core\\Class1.cs",
+              "RelativeDocumentMoniker": "src\\VaultBridge.Core\\Class1.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\GitHub\\BusinessBackup\\src\\VaultBridge.Core\\Class1.cs",
+              "RelativeToolTip": "src\\VaultBridge.Core\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-29T07:38:53.642Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
