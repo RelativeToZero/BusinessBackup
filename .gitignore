@@ -1,0 +1,36 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio generated files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS Code personal workspace configuration
+.vscode/*
+!.vscode/extensions.json
+
+# User-specific workspace files
+*.code-workspace
+
+# NuGet generated files
+*.nupkg
+*.snupkg
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Test results
+TestResults/
