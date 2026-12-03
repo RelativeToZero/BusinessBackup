@@ -1,0 +1,171 @@
+﻿
+using Renci.SshNet;
+using System;
+using System.IO;
+using System.Net;
+using System.Net.Sockets;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+
+namespace VaultBridge.Client.Services;
+
+public class SambaScanService
+{
+    private readonly SambaScanConfig config;
+
+    public SambaScanService()
+    {
+        string configPath = Path.Combine(
+            AppContext.BaseDirectory,
+            "appsettings.json"
+        );
+
+        if (!File.Exists(configPath))
+            throw new FileNotFoundException(
+                "SambaScan configuration file was not found.",
+                configPath
+            );
+
+        string json = File.ReadAllText(configPath);
+
+        config = JsonSerializer.Deserialize<AppSettings>(json)?
+            .SambaScan
+            ?? throw new Exception("Invalid SambaScan configuration.");
+    }
+
+    public async Task<string> RunScanAsync()
+    {
+        return await Task.Run(() =>
+        {
+            ValidateConfiguration();
+
+            using var client = new SshClient(
+                config.SshHost,
+                config.SshPort,
+                config.SshUsername,
+                config.SshPassword
+            );
+
+            client.ConnectionInfo.Timeout =
+                TimeSpan.FromSeconds(15);
+
+            client.Connect();
+
+            try
+            {
+                if (!client.IsConnected)
+                {
+                    throw new Exception(
+                        "Could not connect to Ubuntu server."
+                    );
+                }
+
+                string commandText =
+                    $"bash {QuoteForBash(config.RemoteScriptPath)} " +
+                    QuoteForBash(config.Subnet);
+
+                using var command = client.CreateCommand(commandText);
+
+                string output = command.Execute();
+                string error = command.Error;
+
+                if (command.ExitStatus != 0)
+                {
+                    throw new Exception(
+                        $"SambaScan failed.\n{error}\n{output}"
+                    );
+                }
+
+                if (output.Contains(
+                    "No SMB servers were discovered.",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new Exception(
+                        "No SMB servers were discovered."
+                    );
+                }
+
+                string expectedServer =
+                    $"Server IP: {config.ExpectedSmbServerIp}";
+
+                if (!output.Contains(
+                    expectedServer,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new Exception(
+                        "The expected Samba server was not found."
+                    );
+                }
+
+                return output;
+            }
+            finally
+            {
+                if (client.IsConnected)
+                    client.Disconnect();
+            }
+        });
+    }
+
+    private void ValidateConfiguration()
+    {
+        if (string.IsNullOrWhiteSpace(config.SshHost) ||
+            string.IsNullOrWhiteSpace(config.SshUsername) ||
+            string.IsNullOrWhiteSpace(config.SshPassword) ||
+            string.IsNullOrWhiteSpace(config.RemoteScriptPath) ||
+            string.IsNullOrWhiteSpace(config.ExpectedSmbServerIp))
+        {
+            throw new Exception(
+                "Missing required SambaScan configuration."
+            );
+        }
+
+        string[] subnetParts = config.Subnet.Split('/');
+
+        if (subnetParts.Length != 2 ||
+            !IPAddress.TryParse(subnetParts[0], out IPAddress? address) ||
+            address.AddressFamily != AddressFamily.InterNetwork ||
+            !int.TryParse(subnetParts[1], out int prefix) ||
+            prefix < 0 || prefix > 32)
+        {
+            throw new Exception("Invalid network subnet.");
+        }
+
+        if (!IPAddress.TryParse(
+            config.ExpectedSmbServerIp,
+            out IPAddress? expectedAddress) ||
+            expectedAddress.AddressFamily != AddressFamily.InterNetwork)
+        {
+            throw new Exception("Invalid expected server IP.");
+        }
+
+        if (!Regex.IsMatch(
+            config.RemoteScriptPath,
+            @"^/[a-zA-Z0-9_./-]+$"))
+        {
+            throw new Exception("Invalid remote script path.");
+        }
+    }
+
+    private static string QuoteForBash(string value)
+    {
+        return "'" + value.Replace("'", "'\\''") + "'";
+    }
+}
+
+public class AppSettings
+{
+    public SambaScanConfig SambaScan { get; set; } = new();
+}
+
+public class SambaScanConfig
+{
+    public string SshHost { get; set; } = "";
+    public int SshPort { get; set; } = 22;
+    public string SshUsername { get; set; } = "";
+    public string SshPassword { get; set; } = "";
+    public string Subnet { get; set; } = "";
+    public string ExpectedSmbServerIp { get; set; } = "";
+    public string RemoteScriptPath { get; set; } = "";
+}

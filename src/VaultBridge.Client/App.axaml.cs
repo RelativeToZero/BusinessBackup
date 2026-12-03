@@ -1,7 +1,9 @@
+
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using System;
 using System.Threading.Tasks;
 using VaultBridge.Client.Services;
 using VaultBridge.Client.ViewModels;
@@ -23,37 +25,74 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var splashScreenVM = new MainViewModel();
+
             var splashScreen = new MainWindow
             {
                 DataContext = splashScreenVM,
             };
+
             desktop.MainWindow = splashScreen;
             splashScreen.Show();
 
-            try {
+            bool serverFound = false;
 
-                // Code to check for server (SIMULATED)
-
-                splashScreenVM.StartupMessage = "Searching for Server...";
-                await Task.Delay(1000); // Simulate some work being done
-                splashScreenVM.StartupMessage = "Connecting to Server...";
-                await Task.Delay(1000); // Simulate some work being done
-
-            }
-            catch (TaskCanceledException)
+            try
             {
-                splashScreen.Close();
+                // Initialize SambaScan
+
+                splashScreenVM.StartupMessage =
+                    "Connecting to Backup Server...";
+
+                var sambaScanService = new SambaScanService();
+
+                // Run SambaScan
+
+                splashScreenVM.StartupMessage =
+                    "Searching for Samba Server...";
+
+                string scanResults =
+                    await sambaScanService.RunScanAsync();
+
+                // Samba server successfully discovered
+
+                serverFound = true;
+
+                splashScreenVM.StartupMessage =
+                    "Samba Server Found!";
+            }
+
+            catch (Exception ex)
+            {
+                splashScreenVM.StartupMessage =
+                    "Unable to connect to Samba Server.";
+
+                // Display the error for 3 seconds
+                await Task.Delay(3000);
+
+                // Close the application
+                desktop.Shutdown(1);
+
                 return;
             }
 
-            var loginWindow = new LoginView
-            {
-               DataContext = new LoginViewModel(loginService),
-            };
-            desktop.MainWindow = loginWindow;
-            loginWindow.Show();
 
-            splashScreen.Close();
+            if (serverFound)
+            {
+                await Task.Delay(1000);
+
+                splashScreenVM.StartupMessage =
+                    "Loading Login...";
+
+                var loginWindow = new LoginView
+                {
+                    DataContext = new LoginViewModel(loginService),
+                };
+
+                desktop.MainWindow = loginWindow;
+                loginWindow.Show();
+
+                splashScreen.Close();
+            }
         }
 
         base.OnFrameworkInitializationCompleted();
