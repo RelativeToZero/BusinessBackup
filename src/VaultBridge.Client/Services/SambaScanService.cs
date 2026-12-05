@@ -23,23 +23,28 @@ public class SambaScanService
 
         if (!File.Exists(configPath))
             throw new FileNotFoundException(
-                "SambaScan configuration file was not found.",
+                "Configuration file not found.",
                 configPath
             );
 
         string json = File.ReadAllText(configPath);
 
-        config = JsonSerializer.Deserialize<AppSettings>(json)?
-            .SambaScan
-            ?? throw new Exception("Invalid SambaScan configuration.");
+        config = JsonSerializer.Deserialize<AppSettings>(
+            json,
+            new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            }
+        )?.SambaScan
+          ?? throw new Exception("Invalid SambaScan configuration.");
     }
 
     public async Task<string> RunScanAsync()
     {
+        ValidateConfiguration();
+
         return await Task.Run(() =>
         {
-            ValidateConfiguration();
-
             using var client = new SshClient(
                 config.SshHost,
                 config.SshPort,
@@ -50,16 +55,23 @@ public class SambaScanService
             client.ConnectionInfo.Timeout =
                 TimeSpan.FromSeconds(15);
 
-            client.Connect();
+            try
+            {
+                client.Connect();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(
+                    $"SSH connection failed: {ex.Message}", ex
+                );
+            }
 
             try
             {
                 if (!client.IsConnected)
-                {
-                    throw new Exception(
-                        "Could not connect to Ubuntu server."
+                       throw new Exception(
+                        "SSH connection was not established."
                     );
-                }
 
                 string commandText =
                     $"bash {QuoteForBash(config.RemoteScriptPath)} " +
@@ -67,13 +79,15 @@ public class SambaScanService
 
                 using var command = client.CreateCommand(commandText);
 
+                command.CommandTimeout = TimeSpan.FromMinutes(2);
+
                 string output = command.Execute();
                 string error = command.Error;
 
                 if (command.ExitStatus != 0)
                 {
                     throw new Exception(
-                        $"SambaScan failed.\n{error}\n{output}"
+                        $"SambaScan execution failed.\n{error}\n{output}"
                     );
                 }
 
@@ -114,7 +128,8 @@ public class SambaScanService
             string.IsNullOrWhiteSpace(config.SshUsername) ||
             string.IsNullOrWhiteSpace(config.SshPassword) ||
             string.IsNullOrWhiteSpace(config.RemoteScriptPath) ||
-            string.IsNullOrWhiteSpace(config.ExpectedSmbServerIp))
+            string.IsNullOrWhiteSpace(config.ExpectedSmbServerIp) ||
+            string.IsNullOrWhiteSpace(config.Subnet))
         {
             throw new Exception(
                 "Missing required SambaScan configuration."
