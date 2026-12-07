@@ -13,9 +13,12 @@ namespace VaultBridge.Client.Services;
 public class SambaScanService
 {
     private readonly SambaScanConfig config;
+    private readonly CredentialService credentialService;
 
     public SambaScanService()
     {
+        credentialService = new CredentialService();
+
         string configPath = Path.Combine(
             AppContext.BaseDirectory,
             "appsettings.json"
@@ -43,13 +46,25 @@ public class SambaScanService
     {
         ValidateConfiguration();
 
+        // Retrieve SSH credentials from Windows Credential Manager.
+        StoredCredential? credentials =
+            credentialService.GetSshCredential();
+
+        if (credentials == null)
+        {
+            throw new InvalidOperationException(
+                "SSH credentials were not found in Windows Credential Manager. " +
+                "Please register the VaultBridge.SambaScan credential."
+            );
+        }
+
         return await Task.Run(() =>
         {
             using var client = new SshClient(
                 config.SshHost,
                 config.SshPort,
-                config.SshUsername,
-                config.SshPassword
+                credentials.Username,
+                credentials.Password
             );
 
             client.ConnectionInfo.Timeout =
@@ -69,7 +84,7 @@ public class SambaScanService
             try
             {
                 if (!client.IsConnected)
-                       throw new Exception(
+                    throw new Exception(
                         "SSH connection was not established."
                     );
 
@@ -125,8 +140,6 @@ public class SambaScanService
     private void ValidateConfiguration()
     {
         if (string.IsNullOrWhiteSpace(config.SshHost) ||
-            string.IsNullOrWhiteSpace(config.SshUsername) ||
-            string.IsNullOrWhiteSpace(config.SshPassword) ||
             string.IsNullOrWhiteSpace(config.RemoteScriptPath) ||
             string.IsNullOrWhiteSpace(config.ExpectedSmbServerIp) ||
             string.IsNullOrWhiteSpace(config.Subnet))
@@ -178,8 +191,6 @@ public class SambaScanConfig
 {
     public string SshHost { get; set; } = "";
     public int SshPort { get; set; } = 22;
-    public string SshUsername { get; set; } = "";
-    public string SshPassword { get; set; } = "";
     public string Subnet { get; set; } = "";
     public string ExpectedSmbServerIp { get; set; } = "";
     public string RemoteScriptPath { get; set; } = "";
