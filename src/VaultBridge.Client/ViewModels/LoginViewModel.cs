@@ -1,37 +1,54 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using VaultBridge.Client.Services;
+using System.Threading.Tasks;
 
-namespace VaultBridge.Client.ViewModels
+namespace VaultBridge.Client.ViewModels;
+
+public partial class LoginViewModel : ViewModelBase
 {
-    public partial class LoginViewModel:ViewModelBase
+    private readonly LoginService _loginService;
+
+    [ObservableProperty]
+    private string _errorMessage = "";
+
+    [ObservableProperty]
+    private string _username = "";
+
+    [ObservableProperty]
+    private string _password = "";
+
+    public LoginViewModel(LoginService loginService)
     {
-        [ObservableProperty] private string _errorMessage = "";
-        [ObservableProperty] private string _username = "";
-        [ObservableProperty] private string _password = "";
+        _loginService = loginService;
+    }
 
-        public LoginViewModel(LoginService loginService)
+    [RelayCommand]
+    private async Task Login()
+    {
+        ErrorMessage = "";
+
+        if (string.IsNullOrWhiteSpace(Username) ||
+            string.IsNullOrWhiteSpace(Password))
         {
-            LoginService _loginService = loginService;
+            ErrorMessage = "Please enter your username and password.";
+            return;
         }
 
-        [RelayCommand]
-        private async Task Login()
+        var result = await _loginService.AuthenticateAsync(
+            Username,
+            Password
+        );
+
+        if (!result.Success)
         {
-            var authResult = false;
-            if (authResult == false)
-            {
-                ErrorMessage = "Invalid username or password";
-                return;
-            }
-            ErrorMessage = "";
+            ErrorMessage = result.Message;
+            return;
         }
+
+        // TODO:
+        // Navigate to the appropriate dashboard
+        // based on result.Role.
     }
 }

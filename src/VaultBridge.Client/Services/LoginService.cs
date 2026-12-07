@@ -1,14 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 
-namespace VaultBridge.Client.Services
+namespace VaultBridge.Client.Services;
+
+public class LoginService
 {
-    public class LoginService
+    public async Task<LoginResult> AuthenticateAsync(
+        string username,
+        string password)
     {
-        // PUT CODE TO CHECK FOR LOGINS BASED ON TEXT FILE HERE
+        // TODO:
+        // Send credentials to the authentication server.
+        // Receive authentication result and user role.
 
+        await Task.CompletedTask;
+
+        return new LoginResult
+        {
+            Success = false,
+            Message = "Authentication service not implemented."
+        };
     }
 }
