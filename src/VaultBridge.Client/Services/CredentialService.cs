@@ -26,7 +26,7 @@ public class CredentialService
         if (string.IsNullOrEmpty(password))
             throw new ArgumentException("Password cannot be empty.");
 
-        byte[] passwordBytes = Encoding.UTF8.GetBytes(password);
+        byte[] passwordBytes = Encoding.Unicode.GetBytes(password);
 
         if (passwordBytes.Length > 2560)
             throw new ArgumentException("Password is too long.");
@@ -122,7 +122,7 @@ public class CredentialService
             );
 
             string password =
-                Encoding.UTF8.GetString(passwordBytes);
+               Encoding.Unicode.GetString(passwordBytes).TrimEnd('\0');
 
             return new StoredCredential(
                 credential.UserName ?? "",

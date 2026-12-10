@@ -58,6 +58,14 @@ public class SambaScanService
             );
         }
 
+        // Temporary credential validation.
+        if (string.IsNullOrWhiteSpace(credentials.Username))
+        {
+            throw new InvalidOperationException(
+                "The retrieved SSH username is empty."
+            );
+        }
+
         return await Task.Run(() =>
         {
             using var client = new SshClient(
@@ -94,7 +102,7 @@ public class SambaScanService
 
                 using var command = client.CreateCommand(commandText);
 
-                command.CommandTimeout = TimeSpan.FromMinutes(2);
+                command.CommandTimeout = TimeSpan.FromMinutes(3);
 
                 string output = command.Execute();
                 string error = command.Error;

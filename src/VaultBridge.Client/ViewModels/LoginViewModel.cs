@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using VaultBridge.Client.Services;
+using System;
 using System.Threading.Tasks;
 
 namespace VaultBridge.Client.ViewModels;
@@ -19,6 +20,15 @@ public partial class LoginViewModel : ViewModelBase
     [ObservableProperty]
     private string _password = "";
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanLogin))]
+    private bool _isBusy;
+
+    public bool CanLogin => !IsBusy;
+
+    [ObservableProperty]
+    private string _authenticatedRole = "";
+
     public LoginViewModel(LoginService loginService)
     {
         _loginService = loginService;
@@ -28,6 +38,7 @@ public partial class LoginViewModel : ViewModelBase
     private async Task Login()
     {
         ErrorMessage = "";
+        AuthenticatedRole = "";
 
         if (string.IsNullOrWhiteSpace(Username) ||
             string.IsNullOrWhiteSpace(Password))
@@ -36,19 +47,44 @@ public partial class LoginViewModel : ViewModelBase
             return;
         }
 
-        var result = await _loginService.AuthenticateAsync(
-            Username,
-            Password
-        );
-
-        if (!result.Success)
+        try
         {
-            ErrorMessage = result.Message;
-            return;
-        }
+            IsBusy = true;
 
-        // TODO:
-        // Navigate to the appropriate dashboard
-        // based on result.Role.
+            var result = await _loginService.AuthenticateAsync(
+                Username.Trim(),
+                Password
+            );
+
+            if (!result.Success)
+            {
+                ErrorMessage = result.Message;
+                return;
+            }
+
+            if (!string.Equals(
+                result.Role,
+                "Admin",
+                StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(
+                result.Role,
+                "User",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                ErrorMessage = "Invalid account role.";
+                return;
+            }
+
+            AuthenticatedRole = result.Role;
+        }
+        catch (Exception)
+        {
+            ErrorMessage =
+                "An unexpected error occurred while logging in.";
+        }
+        finally
+        {
+            IsBusy = false;
+        }
     }
 }

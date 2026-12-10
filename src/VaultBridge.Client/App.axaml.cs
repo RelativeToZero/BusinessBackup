@@ -64,14 +64,11 @@ public partial class App : Application
             catch (Exception ex)
             {
                 splashScreenVM.StartupMessage =
-                    "Unable to connect to Samba Server.";
+                    $"Error: {ex.Message}";
 
-                // Display the error for 3 seconds
-                await Task.Delay(3000);
+                await Task.Delay(10000);
 
-                // Close the application
                 desktop.Shutdown(1);
-
                 return;
             }
 
