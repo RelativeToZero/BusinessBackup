@@ -80,9 +80,33 @@ public partial class App : Application
                 splashScreenVM.StartupMessage =
                     "Loading Login...";
 
+                var loginViewModel = new LoginViewModel(loginService);
+
                 var loginWindow = new LoginView
                 {
-                    DataContext = new LoginViewModel(loginService),
+                    DataContext = loginViewModel,
+                };
+
+                // Listen for successful login.
+                loginViewModel.LoginSucceeded += role =>
+                {
+                    Window? dashboardWindow = role.ToLowerInvariant() switch
+                    {
+                        //"admin" => new AdminDashboardView(),
+                        //"user" => new UserDashboardView(),
+                        _ => null
+                    };
+
+                    if (dashboardWindow == null)
+                    {
+                        loginViewModel.ErrorMessage = "Invalid user role.";
+                        return;
+                    }
+
+                    desktop.MainWindow = dashboardWindow;
+                    dashboardWindow.Show();
+
+                    loginWindow.Close();
                 };
 
                 desktop.MainWindow = loginWindow;
