@@ -1,6 +1,6 @@
 # Build output
-[Bb]in/
-[Oo]bj/
+**/[Bb]in/
+**/[Oo]bj/
 
 # Visual Studio generated files
 .vs/

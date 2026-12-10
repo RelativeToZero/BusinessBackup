@@ -88,13 +88,11 @@ public partial class App : Application
                 };
 
                 // Listen for successful login.
-                loginViewModel.LoginSucceeded += role =>
+                loginViewModel.LoginSuccessful += role =>
                 {
-                    Window? dashboardWindow = role.ToLowerInvariant() switch
+                      var dashboardWindow = new DashboardView
                     {
-                        //"admin" => new AdminDashboardView(),
-                        //"user" => new UserDashboardView(),
-                        _ => null
+                        DataContext = new DashboardViewModel(role),
                     };
 
                     if (dashboardWindow == null)
@@ -113,6 +111,7 @@ public partial class App : Application
                 loginWindow.Show();
 
                 splashScreen.Close();
+                splashScreen = null;
             }
         }
 
