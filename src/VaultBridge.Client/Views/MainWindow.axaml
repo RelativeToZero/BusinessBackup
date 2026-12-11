@@ -3,27 +3,34 @@
         xmlns:vm="using:VaultBridge.Client.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="640" d:DesignHeight="480"
+        Width="400"
+        Height="300"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="300"
         SystemDecorations="None"
         Topmost="True"
         x:Class="VaultBridge.Client.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="VaultBridge.Client">
-
+        Title="VaultBridge.Client"
+        Background="#e5e5e5">
     <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainViewModel />
     </Design.DataContext>
+
     <Grid RowDefinitions="*,Auto" ColumnDefinitions="*,Auto">
-        <Label Grid.Row="1"
+        <Label Grid.Row="0"
                Grid.Column="0"
                HorizontalAlignment="Center"
                VerticalAlignment="Center" 
+               FontSize="30"
+               Foreground="#484848"
+               FontWeight="Bold"
                >Backup Hub</Label>
         <Label Grid.Row="2"
                Grid.Column="0"
+               Foreground="#484848"
                Content="{Binding StartupMessage}"
                HorizontalAlignment="Center"
                VerticalAlignment="Center"
