@@ -1,0 +1,66 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:VaultBridge.Client.ViewModels"
+        x:Class="VaultBridge.Client.Views.DashboardView"
+        x:DataType="vm:DashboardViewModel"
+        Title="Dashboard"
+        Width="520" Height="380"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid RowDefinitions="Auto, Auto, *" Margin="20" RowSpacing="16">
+
+        <!-- Drive Space Meter -->
+        <StackPanel Grid.Row="0" Spacing="6">
+            <Grid ColumnDefinitions="*, Auto">
+                <TextBlock Text="Backup Drive Space" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="1" Text="{Binding DriveSpaceLabel}" />
+            </Grid>
+            <ProgressBar Minimum="0"
+                         Maximum="100"
+                         Value="{Binding DrivePercentUsed}"
+                         Height="18" />
+        </StackPanel>
+
+        <!-- Four Static Buttons -->
+        <UniformGrid Grid.Row="1" Columns="2" Rows="2">
+            <Button Content="Action 1"
+                    Command="{Binding ActionOneCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Margin="0,0,6,6" Padding="12" />
+
+            <Button Content="Action 2"
+                    Command="{Binding ActionTwoCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Margin="6,0,0,6" Padding="12" />
+
+            <Button Content="Action 3"
+                    Command="{Binding ActionThreeCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Margin="0,6,6,0" Padding="12" />
+
+            <Button Content="Action 4"
+                    Command="{Binding ActionFourCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Margin="6,6,0,0" Padding="12" />
+        </UniformGrid>
+
+        <!-- Error / Status Box -->
+        <Border Grid.Row="2"
+                BorderBrush="#444444"
+                BorderThickness="1"
+                CornerRadius="4"
+                Padding="10">
+            <ScrollViewer>
+                <SelectableTextBlock Text="{Binding ErrorMessage}"
+                                     TextWrapping="Wrap"
+                                     FontFamily="Monospace" />
+            </ScrollViewer>
+        </Border>
+
+    </Grid>
+</Window>

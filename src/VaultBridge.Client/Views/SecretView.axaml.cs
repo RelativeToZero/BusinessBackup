@@ -10,5 +10,13 @@ namespace VaultBridge.Client.Views
         {
             InitializeComponent();
         }
+
+        private void RemoveDirectory_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+        }
+
+        private void AddDirectory_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+        }
     }
 }

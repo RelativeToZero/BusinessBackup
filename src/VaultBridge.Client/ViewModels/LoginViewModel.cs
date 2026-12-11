@@ -1,37 +1,80 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using System;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using VaultBridge.Client.Services;
 
-namespace VaultBridge.Client.ViewModels
-{
-    public partial class LoginViewModel:ViewModelBase
-    {
-        [ObservableProperty] private string _errorMessage = "";
-        [ObservableProperty] private string _username = "";
-        [ObservableProperty] private string _password = "";
+namespace VaultBridge.Client.ViewModels;
 
-        public LoginViewModel(LoginService loginService)
+public partial class LoginViewModel : ViewModelBase
+{
+    private readonly LoginService _loginService;
+
+    [ObservableProperty]
+    private string _errorMessage = "";
+
+    [ObservableProperty]
+    private string _username = "";
+
+    [ObservableProperty]
+    private string _password = "";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanLogin))]
+    private bool _isBusy;
+
+    public bool CanLogin => !IsBusy;
+
+    public event Action<string>? LoginSuccessful;
+
+    public LoginViewModel(LoginService loginService)
+    {
+        _loginService = loginService;
+    }
+
+    [RelayCommand]
+    private async Task Login()
+    {
+        ErrorMessage = "";
+
+        if (string.IsNullOrWhiteSpace(Username) ||
+            string.IsNullOrWhiteSpace(Password))
         {
-            LoginService _loginService = loginService;
+            ErrorMessage = "Please enter your username and password.";
+            return;
         }
 
-        [RelayCommand]
-        private async Task Login()
+        try
         {
-            var authResult = false;
-            if (authResult == false)
+            IsBusy = true;
+
+            var result = await _loginService.AuthenticateAsync(
+                Username.Trim(),
+                Password
+            );
+
+            if (!result.Success)
             {
-                ErrorMessage = "Invalid username or password";
+                ErrorMessage = result.Message;
                 return;
             }
-            ErrorMessage = "";
+
+            if (!string.Equals(result.Role, "Admin", StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(result.Role, "User", StringComparison.OrdinalIgnoreCase))
+            {
+                ErrorMessage = "Invalid account role.";
+                return;
+            }
+
+            LoginSuccessful?.Invoke(result.Role);
+        }
+        catch (Exception)
+        {
+            ErrorMessage = "An unexpected error occurred while logging in.";
+        }
+        finally
+        {
+            IsBusy = false;
         }
     }
 }
