@@ -3,7 +3,7 @@
         xmlns:vm="using:VaultBridge.Client.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="640" d:DesignHeight="480"
         SystemDecorations="None"
         Topmost="True"
         x:Class="VaultBridge.Client.Views.MainWindow"
@@ -21,7 +21,7 @@
                Grid.Column="0"
                HorizontalAlignment="Center"
                VerticalAlignment="Center" 
-               >Launching Application...</Label>
+               >Backup Hub</Label>
         <Label Grid.Row="2"
                Grid.Column="0"
                Content="{Binding StartupMessage}"
