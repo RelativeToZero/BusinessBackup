@@ -3,7 +3,7 @@
         xmlns:vm="clr-namespace:VaultBridge.Client.ViewModels"
         x:Class="VaultBridge.Client.Views.DashboardView"
         x:DataType="vm:DashboardViewModel"
-        Title="Dashboard"
+        Title="BackupHub - Dashboard"
         Width="520" Height="380"
         CanResize="False"
         WindowStartupLocation="CenterScreen">
