@@ -45,7 +45,7 @@ public class SambaScanService
     public async Task<string> RunScanAsync()
     {
         if (!OperatingSystem.IsWindows()) {
-            return"SambaScan is only supported on Windows.";
+            return"SambaScan is only supported on Windows."; // credential retrieval is using ssh and test environment has no ssh server to connect to.
         }
 
         ValidateConfiguration();

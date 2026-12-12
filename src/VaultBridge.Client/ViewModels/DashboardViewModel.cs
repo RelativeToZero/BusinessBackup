@@ -8,18 +8,24 @@ using Avalonia.Styling;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using VaultBridge.Client.Services;
+using VaultBridge.Client.Models;
 
 namespace VaultBridge.Client.ViewModels;
 public partial class DashboardViewModel : ViewModelBase
 {
+
+    public AuthenticatedUser CurrentUser { get; }
     [ObservableProperty] private double _drivePercentUsed = 42;
     [ObservableProperty] private string _driveSpaceLabel = "420 GB / 1000 GB (42%)";
     [ObservableProperty] private string _errorMessage = string.Empty;
-    [ObservableProperty] private string _userRole = "";
+    [ObservableProperty] private string _userRole = string.Empty;
+    [ObservableProperty] private string _userName = string.Empty;
 
- public DashboardViewModel(string role)
+    public DashboardViewModel(AuthenticatedUser? user)
     {
-        UserRole = role;
+        CurrentUser = user ?? new AuthenticatedUser();
+        UserRole = CurrentUser.Role;
+        UserName = CurrentUser.Username;
     }
 
     [RelayCommand]

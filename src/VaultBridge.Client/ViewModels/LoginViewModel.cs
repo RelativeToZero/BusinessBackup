@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using VaultBridge.Client.Services;
+using VaultBridge.Client.Models;
 
 namespace VaultBridge.Client.ViewModels;
 
@@ -25,7 +26,7 @@ public partial class LoginViewModel : ViewModelBase
 
     public bool CanLogin => !IsBusy;
 
-    public event Action<string>? LoginSuccessful;
+    public event Action<AuthenticatedUser?>? LoginSuccessful;
 
     public LoginViewModel(LoginService loginService)
     {
@@ -59,14 +60,14 @@ public partial class LoginViewModel : ViewModelBase
                 return;
             }
 
-            if (!string.Equals(result.Role, "Admin", StringComparison.OrdinalIgnoreCase) &&
-                !string.Equals(result.Role, "User", StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(result.User?.Role, "Admin", StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(result.User?.Role, "User", StringComparison.OrdinalIgnoreCase))
             {
                 ErrorMessage = "Invalid account role.";
                 return;
             }
 
-            LoginSuccessful?.Invoke(result.Role);
+            LoginSuccessful?.Invoke(result.User);
         }
         catch (Exception)
         {

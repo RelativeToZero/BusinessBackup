@@ -3,6 +3,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using VaultBridge.Client.Models;
 
 namespace VaultBridge.Client.Services;
 
@@ -64,7 +65,11 @@ public class LoginService
                 return new LoginResult
                 {
                     Success = true,
-                    Role = role,
+                    User = new AuthenticatedUser
+                    {
+                        Username = storedUsername,
+                        Role = role
+                    },
                     Message = "Login successful."
                 };
             }
