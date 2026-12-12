@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:VaultBridge.Client.ViewModels.Panels"
+             x:Class="VaultBridge.Client.Views.Panels.UserDashboardView"
+             x:DataType="vm:UserDashboardViewModel">
+
+    <StackPanel Spacing="12">
+        <TextBlock Text="User Dashboard"
+                   FontSize="20"
+                   FontWeight="Bold"/>
+
+        <TextBlock Text="{Binding UserName}"
+                   FontSize="14"/>
+
+        <UniformGrid Columns="2" Rows="2">
+            <Button Content="View Backups"
+                    Command="{Binding ViewBackupsCommand}"
+                    Margin="4"/>
+
+            <Button Content="Restore Files"
+                    Command="{Binding RestoreFilesCommand}"
+                    Margin="4"/>
+
+            <Button Content="View Storage"
+                    Command="{Binding ViewStorageCommand}"
+                    Margin="4"/>
+
+            <Button Content="Settings"
+                    Command="{Binding SettingsCommand}"
+                    Margin="4"/>
+        </UniformGrid>
+
+        <TextBlock Text="{Binding StatusMessage}"
+                   TextWrapping="Wrap"/>
+    </StackPanel>
+</UserControl>
