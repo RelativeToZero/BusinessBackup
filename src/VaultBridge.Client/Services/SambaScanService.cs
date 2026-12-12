@@ -44,11 +44,14 @@ public class SambaScanService
 
     public async Task<string> RunScanAsync()
     {
+        if (!OperatingSystem.IsWindows()) {
+            return"SambaScan is only supported on Windows.";
+        }
+
         ValidateConfiguration();
 
         // Retrieve SSH credentials from Windows Credential Manager.
-        StoredCredential? credentials =
-            credentialService.GetSshCredential();
+        StoredCredential? credentials = credentialService.GetSshCredential();
 
         if (credentials == null)
         {
