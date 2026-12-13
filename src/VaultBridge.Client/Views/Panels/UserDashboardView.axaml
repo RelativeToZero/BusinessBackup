@@ -1,3 +1,4 @@
+
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:VaultBridge.Client.ViewModels.Panels"
@@ -34,11 +35,11 @@
                         Command="{Binding RestoreFilesCommand}"
                         Margin="4"/>
 
-                <Button Content="View Storage"
-                        Command="{Binding ViewStorageCommand}"
+                <Button Content="Add Files"
+                        Command="{Binding SettingsCommand}"
                         Margin="4"/>
 
-                <Button Content="Settings"
+                <Button Content="Backup Configuration"
                         Command="{Binding SettingsCommand}"
                         Margin="4"/>
 
@@ -50,7 +51,7 @@
 
         </Grid>
 
-        <!-- Schedule Editor -->
+        <!-- Schedule and File Configuration -->
         <Grid IsVisible="{Binding IsScheduleVisible}"
               RowDefinitions="Auto,*"
               Margin="20"

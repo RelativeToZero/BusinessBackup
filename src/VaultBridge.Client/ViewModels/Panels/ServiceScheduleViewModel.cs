@@ -1,6 +1,9 @@
+using Avalonia.Controls;
+using Avalonia.Platform.Storage;
 using System;
 using System.Collections.ObjectModel;
 using System.Globalization;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using VaultBridge.Client.Models;
@@ -10,6 +13,7 @@ namespace VaultBridge.Client.ViewModels.Panels;
 public partial class ServiceScheduleViewModel : ViewModelBase
 {
     private ServiceScheduleDto? _schedule;
+    public ObservableCollection<string> IncludedFiles { get; } = new();
 
     [ObservableProperty]
     private string _timeOfDayText = "02:00";
@@ -25,7 +29,7 @@ public partial class ServiceScheduleViewModel : ViewModelBase
     private bool _hasSchedule;
 
     [ObservableProperty]
-    private string _statusMessage = "No schedule loaded.";
+    private string _statusMessage = "Configure when VaultBridge should execute its scheduled service.";
 
     public AuthenticatedUser CurrentUser { get; }
 
@@ -54,6 +58,8 @@ public partial class ServiceScheduleViewModel : ViewModelBase
     {
         OnPropertyChanged(nameof(IsDaySelectionEnabled));
     }
+
+    public bool FocusFilesRequested { get; set; }
 
     [RelayCommand]
     private void NewSchedule()
@@ -115,12 +121,16 @@ public partial class ServiceScheduleViewModel : ViewModelBase
     {
         schedule = new ServiceScheduleDto();
 
-        if (!TimeOnly.TryParse(
-            TimeOfDayText,
+         if (!TimeOnly.TryParseExact(
+            TimeOfDayText?.Trim(),
+            "HH:mm",
             CultureInfo.InvariantCulture,
+            DateTimeStyles.None,
             out TimeOnly time))
         {
-            StatusMessage = "Invalid time. Use HH:mm.";
+            StatusMessage =
+                "Invalid execution time. Enter a valid 24-hour time (HH:mm).";
+
             return false;
         }
 
@@ -134,9 +144,53 @@ public partial class ServiceScheduleViewModel : ViewModelBase
         return true;
     }
 
+        [RelayCommand]
+    private async Task AddFiles()
+    {
+        var topLevel = TopLevel.GetTopLevel(
+            Avalonia.Application.Current?.ApplicationLifetime
+                is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop
+                    ? desktop.MainWindow
+                    : null
+        );
+
+        if (topLevel?.StorageProvider is null)
+        {
+            StatusMessage = "Unable to open file picker.";
+            return;
+        }
+
+        var files = await topLevel.StorageProvider.OpenFilePickerAsync(
+            new FilePickerOpenOptions
+            {
+                Title = "Select files to include in backup",
+                AllowMultiple = true
+            });
+
+        foreach (var file in files)
+        {
+            string path = file.TryGetLocalPath() ?? "";
+
+            if (!string.IsNullOrWhiteSpace(path) &&
+                !IncludedFiles.Contains(path))
+            {
+                IncludedFiles.Add(path);
+            }
+        }
+
+        StatusMessage = $"Selected {IncludedFiles.Count} backup files.";
+    }
+
     partial void OnIsBusyChanged(bool value)
     {
         OnPropertyChanged(nameof(CanEdit));
+    }
+
+    [RelayCommand]
+    private void RemoveFile(string path)
+    {
+        if (IncludedFiles.Remove(path))
+        StatusMessage = "File removed.";
     }
 
     private void ResetFields()

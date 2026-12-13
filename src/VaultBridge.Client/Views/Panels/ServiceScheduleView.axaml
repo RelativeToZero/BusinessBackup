@@ -1,3 +1,4 @@
+
 <UserControl
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -5,58 +6,117 @@
     x:Class="VaultBridge.Client.Views.Panels.ServiceScheduleView"
     x:DataType="vm:ServiceScheduleViewModel">
 
-    <ScrollViewer>
+    <ScrollViewer x:Name="ScheduleScrollViewer">
         <StackPanel Margin="20" Spacing="16">
 
-            <TextBlock
-                Text="Service Schedule"
-                FontSize="24"
-                FontWeight="Bold"/>
+            <TextBlock Text="Service Schedule"
+                       FontSize="24"
+                       FontWeight="Bold"/>
 
-            <TextBlock
-                Text="Configure when VaultBridge should execute its scheduled service."
-                TextWrapping="Wrap"/>
-
-            <Border
-                BorderBrush="Gray"
-                BorderThickness="1"
-                CornerRadius="6"
-                Padding="16">
+            <!-- Schedule Configuration -->
+            <Border BorderBrush="Gray"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="16">
 
                 <StackPanel Spacing="12">
 
-                    <TextBlock
-                        Text="Execution Frequency"
-                        FontWeight="SemiBold"/>
+                    <TextBlock Text="Execution Frequency"
+                               FontWeight="SemiBold"/>
 
-                    <ComboBox
-                        ItemsSource="{Binding Frequencies}"
-                        SelectedItem="{Binding SelectedFrequency}"
-                        HorizontalAlignment="Stretch"/>
+                    <ComboBox ItemsSource="{Binding Frequencies}"
+                              SelectedItem="{Binding SelectedFrequency}"/>
 
-                    <TextBlock
-                        Text="Execution Time"
-                        FontWeight="SemiBold"/>
+                    <TextBlock Text="Execution Time"
+                               FontWeight="SemiBold"/>
 
-                    <TextBox
-                        Text="{Binding TimeOfDayText}"
-                        Watermark="HH:mm"
-                        HorizontalAlignment="Stretch"/>
+                    <TextBox Text="{Binding TimeOfDayText}"
+                             Watermark="HH:mm"/>
 
-                    <TextBlock
-                        Text="Day of Week"
-                        FontWeight="SemiBold"/>
+                    <TextBlock Text="Day of Week"
+                               FontWeight="SemiBold"/>
 
-                    <ComboBox
-                        ItemsSource="{Binding Days}"
-                        SelectedItem="{Binding SelectedDay}"
-                        IsEnabled="{Binding IsDaySelectionEnabled}"
-                        HorizontalAlignment="Stretch"/>
+                    <ComboBox ItemsSource="{Binding Days}"
+                              SelectedItem="{Binding SelectedDay}"
+                              IsEnabled="{Binding IsDaySelectionEnabled}"/>
 
                 </StackPanel>
             </Border>
 
+            <!-- Additional Backup Files -->
+            <Border x:Name="AdditionalFilesSection"
+                    BorderBrush="Gray"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="12">
+
+                <StackPanel Spacing="10">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <TextBlock Text="Additional Backup Files"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center"/>
+
+                        <Button Grid.Column="1"
+                                Content="+ Add Files"
+                                Command="{Binding AddFilesCommand}"/>
+
+                    </Grid>
+
+                    <Border BorderBrush="Gray"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            MaxHeight="180">
+
+                        <ScrollViewer>
+                            <ItemsControl ItemsSource="{Binding IncludedFiles}">
+
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:CompileBindings="False">
+
+                                        <Grid ColumnDefinitions="*,Auto"
+                                              Margin="6">
+
+                                            <TextBlock Text="{Binding}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center"/>
+
+                                            <Button Grid.Column="1"
+                                                    Content="Remove"
+                                                    Command="{Binding $parent[UserControl].DataContext.RemoveFileCommand}"
+                                                    CommandParameter="{Binding}"/>
+
+                                        </Grid>
+
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Border>
+
+                </StackPanel>
+            </Border>
+
+            <!-- Save -->
+            <Button Content="Save Configuration"
+                    Command="{Binding SaveScheduleCommand}"
+                    IsEnabled="{Binding CanEdit}"
+                    HorizontalAlignment="Stretch"/>
+
+            <!-- Status -->
+            <Border BorderBrush="Gray"
+                    BorderThickness="1"
+                    CornerRadius="4"
+                    Padding="10">
+
+                <TextBlock Text="{Binding StatusMessage}"
+                           TextWrapping="Wrap"/>
+
+            </Border>
 
         </StackPanel>
     </ScrollViewer>
+
 </UserControl>

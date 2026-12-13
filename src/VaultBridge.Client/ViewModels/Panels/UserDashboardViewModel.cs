@@ -16,7 +16,6 @@ public partial class UserDashboardViewModel : ViewModelBase
     [ObservableProperty]
     private ServiceScheduleViewModel? _schedulePanel;
 
-
     [ObservableProperty]
     private bool _isScheduleVisible;
 
@@ -37,20 +36,30 @@ public partial class UserDashboardViewModel : ViewModelBase
         StatusMessage = "Opening file restoration...";
     }
 
+    private void OpenSchedule(bool focusFiles)
+    {
+        // Reuse the existing editor to preserve selections.
+        SchedulePanel ??= new ServiceScheduleViewModel(CurrentUser);
+
+        IsScheduleVisible = true;
+
+        SchedulePanel.FocusFilesRequested = focusFiles;
+
+        StatusMessage = focusFiles
+            ? "Managing additional backup files."
+            : "Editing backup configuration.";
+    }
+
     [RelayCommand]
     private void ViewStorage()
     {
-        StatusMessage = "Viewing storage information...";
+        OpenSchedule(true);
     }
 
     [RelayCommand]
     private void Settings()
-    { 
-
-        SchedulePanel = new ServiceScheduleViewModel(CurrentUser);
-        IsScheduleVisible = true;
-
-        StatusMessage = "Editing service schedule.";
+    {
+        OpenSchedule(false);
     }
 
     [RelayCommand]
