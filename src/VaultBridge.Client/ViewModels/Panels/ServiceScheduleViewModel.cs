@@ -1,19 +1,31 @@
+
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.ObjectModel;
 using System.Globalization;
+using System.Linq;
 using System.Threading.Tasks;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using VaultBridge.Client.Models;
+using VaultBridge.Client.Services;
 
 namespace VaultBridge.Client.ViewModels.Panels;
 
 public partial class ServiceScheduleViewModel : ViewModelBase
 {
-    private ServiceScheduleDto? _schedule;
+    public AuthenticatedUser CurrentUser { get; }
+
+    private readonly ServiceScheduleService _scheduleService;
+
     public ObservableCollection<string> IncludedFiles { get; } = new();
+
+    public ObservableCollection<DayOfWeek> Days { get; } =
+        new(Enum.GetValues<DayOfWeek>());
+
+    public ObservableCollection<ScheduleFrequency> Frequencies { get; } =
+        new(Enum.GetValues<ScheduleFrequency>());
 
     [ObservableProperty]
     private string _timeOfDayText = "02:00";
@@ -26,127 +38,146 @@ public partial class ServiceScheduleViewModel : ViewModelBase
         ScheduleFrequency.Daily;
 
     [ObservableProperty]
-    private bool _hasSchedule;
-
-    [ObservableProperty]
-    private string _statusMessage = "Configure when VaultBridge should execute its scheduled service.";
-
-    public AuthenticatedUser CurrentUser { get; }
-
-    public ObservableCollection<DayOfWeek> Days { get; } =
-        new(Enum.GetValues<DayOfWeek>());
-
-    public ObservableCollection<ScheduleFrequency> Frequencies { get; } =
-        new(Enum.GetValues<ScheduleFrequency>());
-
-    public bool IsDaySelectionEnabled =>
-        SelectedFrequency != ScheduleFrequency.Daily;
+    private string _statusMessage =
+        "Configure when VaultBridge should execute its scheduled service.";
 
     [ObservableProperty]
     private bool _isBusy;
 
     public bool CanEdit => !IsBusy;
 
+    public bool IsDaySelectionEnabled =>
+        SelectedFrequency != ScheduleFrequency.Daily;
+
+    public bool FocusFilesRequested { get; set; }
 
     public ServiceScheduleViewModel(AuthenticatedUser user)
     {
-        CurrentUser = user ?? throw new ArgumentNullException(nameof(user));
+        CurrentUser = user ??
+            throw new ArgumentNullException(nameof(user));
 
+        _scheduleService = new ServiceScheduleService();
     }
 
-    partial void OnSelectedFrequencyChanged(ScheduleFrequency value)
+    public async Task InitializeAsync()
+    {
+        IsBusy = true;
+
+        try
+        {
+            var config =
+                await _scheduleService.LoadConfigurationAsync();
+
+            ApplyConfiguration(config);
+
+            StatusMessage = "Configuration loaded.";
+        }
+        catch (Exception ex)
+        {
+            StatusMessage =
+                $"Unable to load configuration: {ex.Message}";
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    private void ApplyConfiguration(ScheduledBackupConfig config)
+    {
+        if (Enum.TryParse<ScheduleFrequency>(
+            config.Frequency, true, out var frequency))
+        {
+            SelectedFrequency = frequency;
+        }
+
+        if (TimeOnly.TryParseExact(
+            config.Time,
+            "HH:mm",
+            CultureInfo.InvariantCulture,
+            DateTimeStyles.None,
+            out var time))
+        {
+            TimeOfDayText = time.ToString("HH:mm");
+        }
+
+        if (Enum.TryParse<DayOfWeek>(
+            config.Day, true, out var day))
+        {
+            SelectedDay = day;
+        }
+
+        IncludedFiles.Clear();
+
+        if (config.IncludedFiles != null)
+        {
+            foreach (var file in config.IncludedFiles)
+                IncludedFiles.Add(file);
+        }
+    }
+
+    partial void OnSelectedFrequencyChanged(
+        ScheduleFrequency value)
     {
         OnPropertyChanged(nameof(IsDaySelectionEnabled));
     }
 
-    public bool FocusFilesRequested { get; set; }
-
-    [RelayCommand]
-    private void NewSchedule()
+    partial void OnIsBusyChanged(bool value)
     {
-        ResetFields();
-
-        StatusMessage = "A schedule already exists.";
+        OnPropertyChanged(nameof(CanEdit));
     }
-    
+
     [RelayCommand]
-    private void SaveSchedule()
+    private async Task SaveSchedule()
     {
-        if (!TryBuildSchedule(out var schedule))
+        if (!CanEdit)
             return;
 
-        _schedule = schedule;
-
-        StatusMessage = "Schedule updated in memory.";
-    }
-
-    [RelayCommand]
-    private void LoadSchedule()
-    {
-        if (_schedule == null)
-        {
-            StatusMessage = "No schedule exists.";
-            return;
-        }
-
-        TimeOfDayText = _schedule.TimeOfDay.ToString(
-            "HH:mm",
-            CultureInfo.InvariantCulture
-        );
-
-        SelectedDay = _schedule.DayOfWeek;
-        SelectedFrequency = _schedule.Frequency;
-
-        StatusMessage = "Schedule loaded.";
-    }
-
-    [RelayCommand]
-    private void DeleteSchedule()
-    {
-        if (_schedule == null)
-        {
-            StatusMessage = "No schedule exists.";
-            return;
-        }
-
-        _schedule = null;
-        HasSchedule = false;
-
-        ResetFields();
-
-        StatusMessage = "Schedule deleted from memory.";
-    }
-
-    private bool TryBuildSchedule(out ServiceScheduleDto schedule)
-    {
-        schedule = new ServiceScheduleDto();
-
-         if (!TimeOnly.TryParseExact(
+        if (!TimeOnly.TryParseExact(
             TimeOfDayText?.Trim(),
             "HH:mm",
             CultureInfo.InvariantCulture,
             DateTimeStyles.None,
-            out TimeOnly time))
+            out _))
         {
             StatusMessage =
-                "Invalid execution time. Enter a valid 24-hour time (HH:mm).";
+                "Invalid execution time. Enter HH:mm (24-hour format).";
 
-            return false;
+            return;
         }
 
-        schedule = new ServiceScheduleDto
-        {
-            TimeOfDay = time,
-            DayOfWeek = SelectedDay,
-            Frequency = SelectedFrequency
-        };
+        IsBusy = true;
 
-        return true;
+        try
+        {
+            var config = new ScheduledBackupConfig
+            {
+                Frequency = SelectedFrequency.ToString(),
+                Time = TimeOfDayText.Trim(),
+                Day = SelectedDay.ToString(),
+                IncludedFiles = IncludedFiles.ToList()
+            };
+
+            await _scheduleService.SaveConfigurationAsync(config);
+
+            StatusMessage = "Configuration saved successfully.";
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Save failed: {ex.Message}";
+        }
+        finally
+        {
+            IsBusy = false;
+        }
     }
 
-        [RelayCommand]
+    [RelayCommand]
     private async Task AddFiles()
     {
+        if (IsBusy)
+            return;
+            
         var topLevel = TopLevel.GetTopLevel(
             Avalonia.Application.Current?.ApplicationLifetime
                 is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop
@@ -178,25 +209,26 @@ public partial class ServiceScheduleViewModel : ViewModelBase
             }
         }
 
-        StatusMessage = $"Selected {IncludedFiles.Count} backup files.";
-    }
-
-    partial void OnIsBusyChanged(bool value)
-    {
-        OnPropertyChanged(nameof(CanEdit));
+        StatusMessage =
+            $"Selected {IncludedFiles.Count} backup files.";
     }
 
     [RelayCommand]
     private void RemoveFile(string path)
     {
         if (IncludedFiles.Remove(path))
-        StatusMessage = "File removed.";
+            StatusMessage = "File removed.";
     }
 
+    [RelayCommand]
     private void ResetFields()
     {
         TimeOfDayText = "02:00";
         SelectedDay = DayOfWeek.Monday;
         SelectedFrequency = ScheduleFrequency.Daily;
+
+        IncludedFiles.Clear();
+
+        StatusMessage = "Configuration reset to defaults.";
     }
 }

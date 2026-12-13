@@ -32,5 +32,8 @@ Desktop.ini
 *.tmp
 *.temp
 
+# Test environment files
+src/VaultBridge.Client/Templates/
+
 # Test results
 TestResults/

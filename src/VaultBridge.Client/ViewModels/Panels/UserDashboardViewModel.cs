@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using VaultBridge.Client.Models;
+using System.Threading.Tasks;
 
 namespace VaultBridge.Client.ViewModels.Panels;
 
@@ -35,31 +36,31 @@ public partial class UserDashboardViewModel : ViewModelBase
     {
         StatusMessage = "Opening file restoration...";
     }
-
-    private void OpenSchedule(bool focusFiles)
+    [RelayCommand]
+    private async Task Settings()
     {
-        // Reuse the existing editor to preserve selections.
-        SchedulePanel ??= new ServiceScheduleViewModel(CurrentUser);
+        await OpenSchedule(false);
+    }
 
-        IsScheduleVisible = true;
+    [RelayCommand]
+    private async Task ViewStorage()
+    {
+        await OpenSchedule(true);
+    }
+
+    private async Task OpenSchedule(bool focusFiles)
+    {
+        SchedulePanel = new ServiceScheduleViewModel(CurrentUser);
+
+        await SchedulePanel.InitializeAsync();
 
         SchedulePanel.FocusFilesRequested = focusFiles;
+
+        IsScheduleVisible = true;
 
         StatusMessage = focusFiles
             ? "Managing additional backup files."
             : "Editing backup configuration.";
-    }
-
-    [RelayCommand]
-    private void ViewStorage()
-    {
-        OpenSchedule(true);
-    }
-
-    [RelayCommand]
-    private void Settings()
-    {
-        OpenSchedule(false);
     }
 
     [RelayCommand]
