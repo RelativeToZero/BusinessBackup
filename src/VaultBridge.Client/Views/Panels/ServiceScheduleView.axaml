@@ -1,0 +1,62 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="clr-namespace:VaultBridge.Client.ViewModels.Panels"
+    x:Class="VaultBridge.Client.Views.Panels.ServiceScheduleView"
+    x:DataType="vm:ServiceScheduleViewModel">
+
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="16">
+
+            <TextBlock
+                Text="Service Schedule"
+                FontSize="24"
+                FontWeight="Bold"/>
+
+            <TextBlock
+                Text="Configure when VaultBridge should execute its scheduled service."
+                TextWrapping="Wrap"/>
+
+            <Border
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="16">
+
+                <StackPanel Spacing="12">
+
+                    <TextBlock
+                        Text="Execution Frequency"
+                        FontWeight="SemiBold"/>
+
+                    <ComboBox
+                        ItemsSource="{Binding Frequencies}"
+                        SelectedItem="{Binding SelectedFrequency}"
+                        HorizontalAlignment="Stretch"/>
+
+                    <TextBlock
+                        Text="Execution Time"
+                        FontWeight="SemiBold"/>
+
+                    <TextBox
+                        Text="{Binding TimeOfDayText}"
+                        Watermark="HH:mm"
+                        HorizontalAlignment="Stretch"/>
+
+                    <TextBlock
+                        Text="Day of Week"
+                        FontWeight="SemiBold"/>
+
+                    <ComboBox
+                        ItemsSource="{Binding Days}"
+                        SelectedItem="{Binding SelectedDay}"
+                        IsEnabled="{Binding IsDaySelectionEnabled}"
+                        HorizontalAlignment="Stretch"/>
+
+                </StackPanel>
+            </Border>
+
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

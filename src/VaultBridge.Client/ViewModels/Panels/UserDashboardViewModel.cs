@@ -13,6 +13,13 @@ public partial class UserDashboardViewModel : ViewModelBase
     [ObservableProperty]
     private string _statusMessage = "Welcome to VaultBridge.";
 
+    [ObservableProperty]
+    private ServiceScheduleViewModel? _schedulePanel;
+
+
+    [ObservableProperty]
+    private bool _isScheduleVisible;
+
     public UserDashboardViewModel(AuthenticatedUser user)
     {
         CurrentUser = user;
@@ -38,7 +45,18 @@ public partial class UserDashboardViewModel : ViewModelBase
 
     [RelayCommand]
     private void Settings()
+    { 
+
+        SchedulePanel = new ServiceScheduleViewModel(CurrentUser);
+        IsScheduleVisible = true;
+
+        StatusMessage = "Editing service schedule.";
+    }
+
+    [RelayCommand]
+    private void ReturnToDashboard()
     {
-        StatusMessage = "Opening user settings...";
+        IsScheduleVisible = false;
+        StatusMessage = "Welcome to VaultBridge.";
     }
 }

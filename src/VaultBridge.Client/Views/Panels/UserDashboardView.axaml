@@ -1,36 +1,78 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:VaultBridge.Client.ViewModels.Panels"
+             xmlns:views="clr-namespace:VaultBridge.Client.Views.Panels"
              x:Class="VaultBridge.Client.Views.Panels.UserDashboardView"
              x:DataType="vm:UserDashboardViewModel">
 
-    <StackPanel Spacing="12">
-        <TextBlock Text="User Dashboard"
-                   FontSize="20"
-                   FontWeight="Bold"/>
+    <Grid>
 
-        <TextBlock Text="{Binding UserName}"
-                   FontSize="14"/>
+        <!-- Dashboard -->
+        <Grid IsVisible="{Binding !IsScheduleVisible}"
+              RowDefinitions="Auto,Auto,*,Auto"
+              Margin="20"
+              RowSpacing="16">
 
-        <UniformGrid Columns="2" Rows="2">
-            <Button Content="View Backups"
-                    Command="{Binding ViewBackupsCommand}"
-                    Margin="4"/>
+            <TextBlock Grid.Row="0"
+                       Text="User Dashboard"
+                       FontSize="20"
+                       FontWeight="Bold"/>
 
-            <Button Content="Restore Files"
-                    Command="{Binding RestoreFilesCommand}"
-                    Margin="4"/>
+            <TextBlock Grid.Row="1"
+                       Text="{Binding UserName}"
+                       FontSize="14"/>
 
-            <Button Content="View Storage"
-                    Command="{Binding ViewStorageCommand}"
-                    Margin="4"/>
+            <UniformGrid Grid.Row="2"
+                         Columns="2"
+                         Rows="2">
 
-            <Button Content="Settings"
-                    Command="{Binding SettingsCommand}"
-                    Margin="4"/>
-        </UniformGrid>
+                <Button Content="View Backups"
+                        Command="{Binding ViewBackupsCommand}"
+                        Margin="4"/>
 
-        <TextBlock Text="{Binding StatusMessage}"
-                   TextWrapping="Wrap"/>
-    </StackPanel>
+                <Button Content="Restore Files"
+                        Command="{Binding RestoreFilesCommand}"
+                        Margin="4"/>
+
+                <Button Content="View Storage"
+                        Command="{Binding ViewStorageCommand}"
+                        Margin="4"/>
+
+                <Button Content="Settings"
+                        Command="{Binding SettingsCommand}"
+                        Margin="4"/>
+
+            </UniformGrid>
+
+            <TextBlock Grid.Row="3"
+                       Text="{Binding StatusMessage}"
+                       TextWrapping="Wrap"/>
+
+        </Grid>
+
+        <!-- Schedule Editor -->
+        <Grid IsVisible="{Binding IsScheduleVisible}"
+              RowDefinitions="Auto,*"
+              Margin="20"
+              RowSpacing="12">
+
+            <Button Grid.Row="0"
+                    Content="← Back to Dashboard"
+                    Command="{Binding ReturnToDashboardCommand}"
+                    HorizontalAlignment="Left"/>
+
+            <ContentControl Grid.Row="1"
+                            Content="{Binding SchedulePanel}">
+
+                <ContentControl.DataTemplates>
+                    <DataTemplate DataType="vm:ServiceScheduleViewModel">
+                        <views:ServiceScheduleView/>
+                    </DataTemplate>
+                </ContentControl.DataTemplates>
+
+            </ContentControl>
+
+        </Grid>
+
+    </Grid>
 </UserControl>
