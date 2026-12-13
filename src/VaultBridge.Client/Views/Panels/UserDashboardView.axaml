@@ -27,8 +27,8 @@
                          Columns="2"
                          Rows="2">
 
-                <Button Content="View Backups"
-                        Command="{Binding ViewBackupsCommand}"
+                <Button Content="Add Files"
+                        Command="{Binding SettingsCommand}"
                         Margin="4"/>
 
                 <Button Content="Restore Files"
@@ -37,7 +37,9 @@
 
                 <Button Content="Add Files"
                         Command="{Binding SettingsCommand}"
-                        Margin="4"/>
+                        Margin="4"
+                        Opacity="0"
+                        IsEnabled="False" />
 
                 <Button Content="Backup Configuration"
                         Command="{Binding SettingsCommand}"
