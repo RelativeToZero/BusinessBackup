@@ -6,9 +6,11 @@
         x:Class="VaultBridge.Client.Views.DashboardView"
         x:DataType="vm:DashboardViewModel"
         Title="VaultBridge - Dashboard"
-        Width="560"
-        Height="440"
-        CanResize="False"
+        Width="760"
+        Height="540"
+        CanResize="True"
+        MinWidth="680"
+        MinHeight="500"
         WindowStartupLocation="CenterScreen">
 
     <Window.DataTemplates>

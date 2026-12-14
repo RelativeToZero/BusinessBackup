@@ -13,5 +13,4 @@
         <FluentTheme />
     </Application.Styles>
     
-    <Application.RequestedThemeVariant>Dark</Application.RequestedThemeVariant>
 </Application>

@@ -11,7 +11,6 @@
         <!-- Dashboard -->
         <Grid IsVisible="{Binding !IsScheduleVisible}"
               RowDefinitions="Auto,Auto,*,Auto"
-              Margin="20"
               RowSpacing="16">
 
             <TextBlock Grid.Row="0"
@@ -28,11 +27,12 @@
                          Rows="2">
 
                 <Button Content="Add Files"
+                        Classes="action-tile"
                         Command="{Binding SettingsCommand}"
                         Margin="4"/>
 
-                <Button Content="Restore Files"
-                        Command="{Binding RestoreFilesCommand}"
+                <Button Content="Manual Backup"
+                        Command="{Binding ManualBackupCommand}"
                         Margin="4"/>
 
                 <Button Content="Add Files"
