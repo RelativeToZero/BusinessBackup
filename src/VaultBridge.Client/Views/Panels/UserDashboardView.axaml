@@ -10,57 +10,86 @@
 
         <!-- Dashboard -->
         <Grid IsVisible="{Binding !IsScheduleVisible}"
-              RowDefinitions="Auto,Auto,*,Auto"
-              RowSpacing="16">
+              RowDefinitions="Auto,*,Auto"
+              RowSpacing="12">
 
-            <TextBlock Grid.Row="0"
-                       Text="User Dashboard"
-                       FontSize="20"
-                       FontWeight="Bold"/>
+            
+            <!-- Action Tiles -->
+ 
+<!-- Action Bar -->
+<Grid Grid.Row="1"
+      ColumnDefinitions="*,*,*"
+      ColumnSpacing="10">
 
-            <TextBlock Grid.Row="1"
-                       Text="{Binding UserName}"
-                       FontSize="14"/>
+    <Button Grid.Column="0"
+            Classes="action-tile"
+            Command="{Binding SettingsCommand}">
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="8">
+            <TextBlock Text="⚙"
+           FontSize="22"
+           HorizontalAlignment="Center"/>
+            <TextBlock Text="Configuration"
+                       FontSize="13"
+                       FontWeight="SemiBold"/>
+        </StackPanel>
+    </Button>
 
-            <UniformGrid Grid.Row="2"
-                         Columns="2"
-                         Rows="2">
+    <Button Grid.Column="1"
+            Classes="action-tile"
+            Command="{Binding ViewStorageCommand}">
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="8">
+            <TextBlock Text="📁" FontSize="22"/>
+            <TextBlock Text="Add Files"
+                       FontSize="13"
+                       FontWeight="SemiBold"/>
+        </StackPanel>
+    </Button>
 
-                <Button Content="Add Files"
-                        Classes="action-tile"
-                        Command="{Binding SettingsCommand}"
-                        Margin="4"/>
+    <Button Grid.Column="2"
+            Classes="action-tile"
+            Command="{Binding ManualBackupCommand}">
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="8">
+            <TextBlock Text="▶" FontSize="22"/>
+            <TextBlock Text="Manual Backup"
+                       FontSize="13"
+                       FontWeight="SemiBold"/>
+        </StackPanel>
+    </Button>
 
-                <Button Content="Manual Backup"
-                        Command="{Binding ManualBackupCommand}"
-                        Margin="4"/>
+</Grid>
 
-                <Button Content="Add Files"
-                        Command="{Binding SettingsCommand}"
-                        Margin="4"
-                        Opacity="0"
-                        IsEnabled="False" />
 
-                <Button Content="Backup Configuration"
-                        Command="{Binding SettingsCommand}"
-                        Margin="4"/>
+            <!-- Status Banner -->
+            <Border Grid.Row="2"
+                    Background="{DynamicResource InsetBackgroundBrush}"
+                    BorderBrush="{DynamicResource InsetStrokeBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="10">
 
-            </UniformGrid>
+                <TextBlock Text="{Binding StatusMessage}"
+                           FontSize="12"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
+                           TextWrapping="Wrap"/>
 
-            <TextBlock Grid.Row="3"
-                       Text="{Binding StatusMessage}"
-                       TextWrapping="Wrap"/>
+            </Border>
 
         </Grid>
 
         <!-- Schedule and File Configuration -->
         <Grid IsVisible="{Binding IsScheduleVisible}"
               RowDefinitions="Auto,*"
-              Margin="20"
               RowSpacing="12">
 
             <Button Grid.Row="0"
-                    Content="← Back to Dashboard"
+                    Content="←  Back to Dashboard"
+                    Classes="ghost"
                     Command="{Binding ReturnToDashboardCommand}"
                     HorizontalAlignment="Left"/>
 

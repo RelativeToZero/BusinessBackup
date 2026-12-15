@@ -103,6 +103,7 @@
             <Button Content="Save Configuration"
                     Command="{Binding SaveScheduleCommand}"
                     IsEnabled="{Binding CanEdit}"
+                    Classes="card"
                     HorizontalAlignment="Stretch"/>
 
             <!-- Status -->

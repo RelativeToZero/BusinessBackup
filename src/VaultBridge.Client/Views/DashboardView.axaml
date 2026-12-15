@@ -1,3 +1,4 @@
+
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:VaultBridge.Client.ViewModels"
@@ -8,13 +9,13 @@
         Title="VaultBridge - Dashboard"
         Width="760"
         Height="540"
-        CanResize="True"
+        CanResize="false"
         MinWidth="680"
         MinHeight="500"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowCanvasBrush}">
 
     <Window.DataTemplates>
-
         <DataTemplate DataType="{x:Type panels:UserDashboardViewModel}">
             <views:UserDashboardView/>
         </DataTemplate>
@@ -22,51 +23,81 @@
         <DataTemplate DataType="{x:Type panels:AdminDashboardViewModel}">
             <views:AdminDashboardView/>
         </DataTemplate>
-
     </Window.DataTemplates>
 
     <Grid RowDefinitions="Auto, *, Auto"
-          Margin="20"
-          RowSpacing="16">
+          Margin="16"
+          RowSpacing="12">
 
-        <!-- Shared Drive Space Meter -->
-        <StackPanel Grid.Row="0" Spacing="6">
-            <Grid ColumnDefinitions="*, Auto">
-                <TextBlock Text="Backup Drive Space"
-                           FontWeight="SemiBold"/>
+        <!-- Drive Space Telemetry -->
+        <Border Grid.Row="0"
+                Classes="card">
 
-                <TextBlock Grid.Column="1"
-                           Text="{Binding DriveSpaceLabel}"/>
-            </Grid>
+            <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*, Auto">
+                    <TextBlock Text="BACKUP DRIVE SPACE"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               VerticalAlignment="Center"/>
 
-            <ProgressBar Minimum="0"
-                         Maximum="100"
-                         Value="{Binding DrivePercentUsed}"
-                         Height="18"/>
-        </StackPanel>
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding DriveSpaceLabel}"
+                               FontSize="12"
+                               Foreground="{DynamicResource MutedTextBrush}"
+                               VerticalAlignment="Center"/>
+                </Grid>
+
+                <ProgressBar Minimum="0"
+                             Maximum="100"
+                             Value="{Binding DrivePercentUsed}"
+                             Height="7"
+                             Foreground="{DynamicResource VaultAccentBrush}"/>
+            </StackPanel>
+        </Border>
 
         <!-- Role-Specific Dashboard -->
         <Border Grid.Row="1"
-                BorderBrush="{DynamicResource ThemeBorderLowBrush}"
-                BorderThickness="1"
-                CornerRadius="6"
-                Padding="12">
+                Classes="card">
 
             <ContentControl Content="{Binding CurrentPanel}"/>
 
         </Border>
 
-        <!-- Current User -->
-        <StackPanel Grid.Row="2"
-                    Orientation="Horizontal"
-                    Spacing="8">
-            <TextBlock Text="{Binding CurrentUser.Username}"
-                       FontWeight="SemiBold"/>
+        <!-- Current User Footer -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource InsetBackgroundBrush}"
+                BorderBrush="{DynamicResource InsetStrokeBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="10,7">
 
-            <TextBlock Text="|"/>
+            <Grid ColumnDefinitions="*, Auto">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8"
+                            VerticalAlignment="Center">
 
-            <TextBlock Text="{Binding CurrentUser.Role}"/>
-        </StackPanel>
+                    <TextBlock Text="{Binding CurrentUser.Username}"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource PrimaryTextBrush}"/>
+
+                    <TextBlock Text="·"
+                               Foreground="{DynamicResource MutedTextBrush}"/>
+
+                    <TextBlock Text="{Binding CurrentUser.Role}"
+                               FontSize="11"
+                               Foreground="{DynamicResource MutedTextBrush}"/>
+                </StackPanel>
+
+                <TextBlock Grid.Column="1"
+                           Text="VAULTBRIDGE"
+                           FontSize="10"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource MutedTextBrush}"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
 
     </Grid>
 </Window>
