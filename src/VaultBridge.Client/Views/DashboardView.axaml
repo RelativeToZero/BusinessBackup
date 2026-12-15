@@ -6,7 +6,7 @@
         xmlns:views="clr-namespace:VaultBridge.Client.Views.Panels"
         x:Class="VaultBridge.Client.Views.DashboardView"
         x:DataType="vm:DashboardViewModel"
-        Title="VaultBridge - Dashboard"
+        Title="Backup Hub - Dashboard"
         Width="760"
         Height="540"
         CanResize="false"
@@ -91,7 +91,7 @@
                 </StackPanel>
 
                 <TextBlock Grid.Column="1"
-                           Text="VAULTBRIDGE"
+                           Text="BACKUP HUB"
                            FontSize="10"
                            FontWeight="SemiBold"
                            Foreground="{DynamicResource MutedTextBrush}"

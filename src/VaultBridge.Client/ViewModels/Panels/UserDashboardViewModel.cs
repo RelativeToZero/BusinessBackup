@@ -17,7 +17,7 @@ public partial class UserDashboardViewModel : ViewModelBase
     public string UserName => CurrentUser.Username;
 
     [ObservableProperty]
-    private string _statusMessage = "Welcome to VaultBridge.";
+    private string _statusMessage = "Welcome to Backup Hub.";
 
     [ObservableProperty]
     private ServiceScheduleViewModel? _schedulePanel;
@@ -155,6 +155,6 @@ public partial class UserDashboardViewModel : ViewModelBase
     private void ReturnToDashboard()
     {
         IsScheduleVisible = false;
-        StatusMessage = "Welcome to VaultBridge.";
+        StatusMessage = "Welcome to Backup Hub.";
     }
 }
