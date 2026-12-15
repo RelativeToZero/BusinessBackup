@@ -1,4 +1,6 @@
-﻿using System;
+﻿
+using System;
+using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -10,6 +12,13 @@ namespace VaultBridge.Client.ViewModels;
 public partial class LoginViewModel : ViewModelBase
 {
     private readonly LoginService _loginService;
+    private readonly UserAccountService _userAccountService;
+
+    [ObservableProperty]
+    private string _accountTestResult = "";
+
+    [ObservableProperty]
+    private bool _isTestingAccounts;
 
     [ObservableProperty]
     private string _errorMessage = "";
@@ -22,6 +31,7 @@ public partial class LoginViewModel : ViewModelBase
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanLogin))]
+    [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
     private bool _isBusy;
 
     public bool CanLogin => !IsBusy;
@@ -31,9 +41,10 @@ public partial class LoginViewModel : ViewModelBase
     public LoginViewModel(LoginService loginService)
     {
         _loginService = loginService;
+        _userAccountService = new UserAccountService();
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanLogin))]
     private async Task Login()
     {
         ErrorMessage = "";
@@ -76,6 +87,32 @@ public partial class LoginViewModel : ViewModelBase
         finally
         {
             IsBusy = false;
+        }
+    }
+
+    [RelayCommand]
+    private async Task TestUserConnection()
+    {
+        AccountTestResult = "Connecting to user account server...";
+        IsTestingAccounts = true;
+
+        try
+        {
+            var users = await _userAccountService.GetAllUsersAsync();
+
+            AccountTestResult =
+                $"Connection successful!\nFound {users.Count} user accounts:\n" +
+                string.Join("\n", users.Select(u =>
+                    $"{u.Username} ({u.Role})"));
+        }
+        catch (Exception ex)
+        {
+            AccountTestResult =
+                $"Connection failed:\n{ex.Message}";
+        }
+        finally
+        {
+            IsTestingAccounts = false;
         }
     }
 }

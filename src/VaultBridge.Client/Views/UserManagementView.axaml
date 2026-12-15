@@ -1,0 +1,316 @@
+
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:VaultBridge.Client.ViewModels"
+        xmlns:models="clr-namespace:VaultBridge.Client.Models"
+        x:Class="VaultBridge.Client.Views.UserManagementView"
+        x:DataType="vm:UserManagementViewModel"
+        Title="User Management"
+        Width="700"
+        Height="600"
+        MinWidth="550"
+        MinHeight="450"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto"
+          Margin="20"
+          RowSpacing="12">
+
+        <!-- HEADER -->
+        <StackPanel Grid.Row="0"
+                    Spacing="5">
+
+            <TextBlock Text="User Management"
+                       FontSize="24"
+                       FontWeight="SemiBold"/>
+
+            <TextBlock Text="Manage program accounts and access."
+                       FontSize="13"
+                       Opacity="0.7"/>
+
+        </StackPanel>
+
+        <!-- ACTIONS -->
+        
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    Spacing="10">
+
+            <Button Content="Add User"
+                    Command="{Binding ShowAddUserFormCommand}"
+                    IsEnabled="{Binding !IsBusy}"/>
+            <Button Content="Delete User"
+                    Command="{Binding ShowDeleteConfirmationCommand}"
+                    IsEnabled="{Binding CanDeleteUser}"/>
+            <Button Content="Edit User"
+                    Command="{Binding ShowEditUserFormCommand}"
+                    IsEnabled="{Binding CanEditUser}"/>
+
+            <Button Content="{Binding StatusActionLabel}"
+                    Command="{Binding ToggleUserStatusCommand}"
+                    IsEnabled="{Binding CanToggleUserStatus}"/>
+
+            <Button Content="Refresh"
+                    Command="{Binding LoadUsersCommand}"
+                    IsEnabled="{Binding !IsBusy}"/>
+
+        </StackPanel>
+
+
+        <!-- FORMS -->
+        <Grid Grid.Row="2">
+
+            <!-- ADD USER FORM -->
+            <Border IsVisible="{Binding IsCreatingUser}"
+                    BorderThickness="1"
+                    BorderBrush="Gray"
+                    CornerRadius="6"
+                    Padding="12">
+
+                <StackPanel Spacing="10">
+
+                    <TextBlock Text="Create New User"
+                               FontSize="18"
+                               FontWeight="SemiBold"/>
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="10">
+
+                        <StackPanel Grid.Column="0"
+                                    Spacing="5">
+
+                            <TextBlock Text="Username"/>
+
+                            <TextBox Watermark="Enter username"
+                                     Text="{Binding NewUsername, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="5">
+
+                            <TextBlock Text="Password"/>
+
+                            <TextBox Watermark="Enter password"
+                                     PasswordChar="*"
+                                     Text="{Binding NewPassword, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                    <StackPanel Spacing="5">
+
+                        <TextBlock Text="Account Role"/>
+
+                        <ComboBox ItemsSource="{Binding AvailableRoles}"
+                                  SelectedItem="{Binding NewRole}"/>
+
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Spacing="10">
+
+                        <Button Content="Cancel"
+                                Command="{Binding CancelAddUserCommand}"
+                                IsEnabled="{Binding !IsBusy}"/>
+
+                        <Button Content="Create User"
+                                Command="{Binding CreateUserCommand}"
+                                IsEnabled="{Binding !IsBusy}"/>
+
+                    </StackPanel>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- EDIT USER FORM -->
+            <Border IsVisible="{Binding IsEditingUser}"
+                    BorderThickness="1"
+                    BorderBrush="Gray"
+                    CornerRadius="6"
+                    Padding="12">
+
+                <StackPanel Spacing="10">
+
+                    <TextBlock Text="Edit User"
+                               FontSize="18"
+                               FontWeight="SemiBold"/>
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="10">
+
+                        <StackPanel Grid.Column="0"
+                                    Spacing="5">
+
+                            <TextBlock Text="Username"/>
+
+                            <TextBox Watermark="Enter username"
+                                     Text="{Binding EditUsername, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="5">
+
+                            <TextBlock Text="New Password"/>
+
+                            <TextBox Watermark="Leave empty to keep current password"
+                                     PasswordChar="*"
+                                     Text="{Binding EditPassword, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                    <StackPanel Spacing="5">
+
+                        <TextBlock Text="Account Role"/>
+
+                        <ComboBox ItemsSource="{Binding AvailableRoles}"
+                                  SelectedItem="{Binding EditRole}"/>
+
+                    </StackPanel>
+
+                    <TextBlock Text="Leave the password field empty if you do not want to change it."
+                               FontSize="12"
+                               Opacity="0.7"
+                               TextWrapping="Wrap"/>
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Spacing="10">
+
+                        <Button Content="Cancel"
+                                Command="{Binding CancelEditUserCommand}"
+                                IsEnabled="{Binding !IsBusy}"/>
+
+                        <Button Content="Save Changes"
+                                Command="{Binding SaveEditUserCommand}"
+                                IsEnabled="{Binding !IsBusy}"/>
+
+                    </StackPanel>
+
+                </StackPanel>
+
+            </Border>
+            <!-- DELETE USER CONFIRMATION -->
+            <Border IsVisible="{Binding IsDeleteConfirmationVisible}"
+                    BorderThickness="1"
+                    BorderBrush="IndianRed"
+                    CornerRadius="6"
+                    Padding="15">
+
+                <StackPanel Spacing="12">
+
+                    <TextBlock Text="Delete User"
+                               FontSize="18"
+                               FontWeight="SemiBold"/>
+
+                    <TextBlock Text="{Binding DeleteConfirmationMessage}"
+                               TextWrapping="Wrap"/>
+
+                    <TextBlock Text="This action cannot be undone."
+                               FontSize="12"
+                               Foreground="IndianRed"/>
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Spacing="10">
+
+                        <Button Content="Cancel"
+                                Command="{Binding CancelDeleteUserCommand}"
+                                IsEnabled="{Binding !IsBusy}"/>
+
+                        <Button Content="Delete"
+                                Command="{Binding ConfirmDeleteUserCommand}"
+                                IsEnabled="{Binding !IsBusy}"/>
+
+                    </StackPanel>
+
+                </StackPanel>
+
+            </Border>
+        </Grid>
+
+        <!-- USER LIST -->
+        <Border Grid.Row="3"
+                BorderThickness="1"
+                BorderBrush="Gray"
+                CornerRadius="6"
+                Padding="10">
+
+            <Grid RowDefinitions="Auto,*"
+                  RowSpacing="10">
+
+                <Grid ColumnDefinitions="*,100,100">
+
+                    <TextBlock Text="USERNAME"
+                               FontWeight="Bold"/>
+
+                    <TextBlock Grid.Column="1"
+                               Text="ROLE"
+                               FontWeight="Bold"/>
+
+                    <TextBlock Grid.Column="2"
+                               Text="STATUS"
+                               FontWeight="Bold"/>
+
+                </Grid>
+
+                <ListBox Grid.Row="1"
+                         ItemsSource="{Binding Users}"
+                         SelectedItem="{Binding SelectedUser, Mode=TwoWay}">
+
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:UserAccount">
+
+                            <Border Padding="5">
+
+                                <Grid ColumnDefinitions="*,100,100">
+
+                                    <TextBlock Text="{Binding Username}"
+                                               VerticalAlignment="Center"/>
+
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Role}"
+                                               VerticalAlignment="Center"/>
+
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding IsActive}"
+                                               VerticalAlignment="Center"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+
+                </ListBox>
+
+            </Grid>
+
+        </Border>
+
+        <!-- STATUS -->
+        <StackPanel Grid.Row="4"
+                    Spacing="5">
+
+            <TextBlock Text="{Binding StatusMessage}"
+                       FontSize="12"/>
+
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="IndianRed"
+                       TextWrapping="Wrap"
+                       FontSize="12"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</Window>
+

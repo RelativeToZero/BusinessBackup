@@ -42,7 +42,7 @@
             <Button Grid.Row="0"
                     Grid.Column="0"
                     Classes="action-tile"
-                    Command="{Binding ManageUsersCommand}">
+                    Click="ManageUsers_Click">
 
                 <StackPanel Spacing="6">
                     <StackPanel Orientation="Horizontal" Spacing="8">
