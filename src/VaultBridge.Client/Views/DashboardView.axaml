@@ -13,6 +13,7 @@
         MinWidth="680"
         MinHeight="500"
         WindowStartupLocation="CenterScreen"
+        RequestedThemeVariant="Dark"
         Background="{DynamicResource WindowCanvasBrush}">
 
     <Window.DataTemplates>
@@ -52,6 +53,8 @@
                              Maximum="100"
                              Value="{Binding DrivePercentUsed}"
                              Height="7"
+                             CornerRadius="4"
+                             Background="{DynamicResource InsetBackgroundBrush}"
                              Foreground="{DynamicResource VaultAccentBrush}"/>
             </StackPanel>
         </Border>

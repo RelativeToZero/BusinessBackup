@@ -45,9 +45,16 @@
                     Command="{Binding ManageUsersCommand}">
 
                 <StackPanel Spacing="6">
-                    <TextBlock Text="♙  Manage Users"
-                               FontSize="14"
-                               FontWeight="SemiBold"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PathIcon Data="{DynamicResource IconUsers}"
+                                  Width="15"
+                                  Height="15"
+                                  Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text="Manage Users"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    </StackPanel>
 
                     <TextBlock Text="Provision accounts, roles, and access."
                                FontSize="12"
@@ -63,9 +70,16 @@
                     Command="{Binding ManageBackupsCommand}">
 
                 <StackPanel Spacing="6">
-                    <TextBlock Text="▣  Manage Backups"
-                               FontSize="14"
-                               FontWeight="SemiBold"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PathIcon Data="{DynamicResource IconArchive}"
+                                  Width="15"
+                                  Height="15"
+                                  Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text="Manage Backups"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    </StackPanel>
 
                     <TextBlock Text="Inspect jobs, quotas, and retention."
                                FontSize="12"
@@ -81,9 +95,16 @@
                     Command="{Binding SambaScanCommand}">
 
                 <StackPanel Spacing="6">
-                    <TextBlock Text="⌘  Samba Scan"
-                               FontSize="14"
-                               FontWeight="SemiBold"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PathIcon Data="{DynamicResource IconNetwork}"
+                                  Width="15"
+                                  Height="15"
+                                  Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text="Samba Scan"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    </StackPanel>
 
                     <TextBlock Text="Discover and verify SMB network shares."
                                FontSize="12"
@@ -99,9 +120,16 @@
                     Command="{Binding SystemSettingsCommand}">
 
                 <StackPanel Spacing="6">
-                    <TextBlock Text="⚙  System Settings"
-                               FontSize="14"
-                               FontWeight="SemiBold"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PathIcon Data="{DynamicResource IconGear}"
+                                  Width="15"
+                                  Height="15"
+                                  Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text="System Settings"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    </StackPanel>
 
                     <TextBlock Text="Configure server endpoints and service defaults."
                                FontSize="12"
