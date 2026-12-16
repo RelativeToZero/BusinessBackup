@@ -1,12 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+	<AssemblyName>BackupHub</AssemblyName>
+	<RootNamespace>VaultBridge.Client</RootNamespace>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <LangVersion>preview</LangVersion>
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-	<AssemblyName>BackupHub</AssemblyName>
-	<RootNamespace>VaultBridge.Client</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
