@@ -1,0 +1,161 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:VaultBridge.Client.ViewModels.Panels"
+             x:Class="VaultBridge.Client.Views.Panels.AdminDashboardView"
+             x:DataType="vm:AdminDashboardViewModel">
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          RowSpacing="16">
+
+        <!-- Header -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto">
+
+            <TextBlock Text="Administrator Dashboard"
+                       FontSize="20"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource PrimaryTextBrush}"
+                       VerticalAlignment="Center"/>
+
+            <Border Grid.Column="1"
+                    Background="#302B20"
+                    CornerRadius="6"
+                    Padding="9,5">
+
+                <TextBlock Text="ADMINISTRATOR"
+                           FontSize="10"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource WarningBrush}"/>
+
+            </Border>
+
+        </Grid>
+
+        <!-- Admin Action Tiles -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*"
+              RowDefinitions="*,*"
+              ColumnSpacing="12"
+              RowSpacing="12">
+
+            <Button Grid.Row="0"
+                    Grid.Column="0"
+                    Classes="action-tile"
+                    Click="ManageUsers_Click">
+
+                <StackPanel Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PathIcon Data="{DynamicResource IconUsers}"
+                                  Width="15"
+                                  Height="15"
+                                  Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text="Manage Users"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Provision accounts, roles, and access."
+                               FontSize="12"
+                               Foreground="{DynamicResource MutedTextBrush}"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+
+            </Button>
+
+            <Button Grid.Row="0"
+                    Grid.Column="1"
+                    Classes="action-tile"
+                    Command="{Binding ManageBackupsCommand}">
+
+                <StackPanel Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PathIcon Data="{DynamicResource IconArchive}"
+                                  Width="15"
+                                  Height="15"
+                                  Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text="Manage Backups"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Inspect jobs, quotas, and retention."
+                               FontSize="12"
+                               Foreground="{DynamicResource MutedTextBrush}"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+
+            </Button>
+
+            <Button Grid.Row="1"
+                    Grid.Column="0"
+                    Classes="action-tile"
+                    Command="{Binding SambaScanCommand}">
+
+                <StackPanel Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PathIcon Data="{DynamicResource IconNetwork}"
+                                  Width="15"
+                                  Height="15"
+                                  Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text="Samba Scan"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Discover and verify SMB network shares."
+                               FontSize="12"
+                               Foreground="{DynamicResource MutedTextBrush}"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+
+            </Button>
+
+            <Button Grid.Row="1"
+                    Grid.Column="1"
+                    Classes="action-tile"
+                    Command="{Binding SystemSettingsCommand}">
+
+                <StackPanel Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PathIcon Data="{DynamicResource IconGear}"
+                                  Width="15"
+                                  Height="15"
+                                  Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text="System Settings"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Configure server endpoints and service defaults."
+                               FontSize="12"
+                               Foreground="{DynamicResource MutedTextBrush}"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+
+            </Button>
+
+        </Grid>
+
+        <!-- Status -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource InsetBackgroundBrush}"
+                BorderBrush="{DynamicResource InsetStrokeBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="10">
+
+            <TextBlock Text="{Binding StatusMessage}"
+                       FontSize="12"
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       TextWrapping="Wrap"/>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>

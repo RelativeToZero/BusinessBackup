@@ -1,0 +1,168 @@
+
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="clr-namespace:VaultBridge.Client.ViewModels.Panels"
+    x:Class="VaultBridge.Client.Views.Panels.ServiceScheduleView"
+    x:DataType="vm:ServiceScheduleViewModel">
+
+    <ScrollViewer x:Name="ScheduleScrollViewer">
+        <StackPanel Spacing="10">
+
+            <TextBlock Text="Service Schedule"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource PrimaryTextBrush}"/>
+
+            <!-- Schedule Configuration -->
+            <Border Classes="inset"
+                    Padding="12">
+
+                <Grid ColumnDefinitions="*,110,*"
+                      ColumnSpacing="10">
+
+                    <StackPanel Grid.Column="0" Spacing="6">
+                        <TextBlock Text="Execution Frequency"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
+
+                        <ComboBox Classes="panel-input"
+                                  ItemsSource="{Binding Frequencies}"
+                                  SelectedItem="{Binding SelectedFrequency}"
+                                  HorizontalAlignment="Stretch"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Spacing="6">
+                        <TextBlock Text="Time (24h)"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
+
+                        <TextBox Classes="panel-input"
+                                 Text="{Binding TimeOfDayText}"
+                                 PlaceholderText="HH:mm"
+                                 HorizontalAlignment="Stretch"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Spacing="6">
+                        <TextBlock Text="Day of Week"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
+
+                        <ComboBox Classes="panel-input"
+                                  ItemsSource="{Binding Days}"
+                                  SelectedItem="{Binding SelectedDay}"
+                                  IsEnabled="{Binding IsDaySelectionEnabled}"
+                                  HorizontalAlignment="Stretch"/>
+                    </StackPanel>
+
+                </Grid>
+            </Border>
+
+            <!-- Additional Backup Files -->
+            <Border x:Name="AdditionalFilesSection"
+                    Classes="inset"
+                    Padding="12">
+
+                <StackPanel Spacing="8">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <TextBlock Text="Additional Backup Files"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   VerticalAlignment="Center"/>
+
+                        <Button Grid.Column="1"
+                                Content="+ Add Files"
+                                Classes="secondary"
+                                FontSize="12"
+                                Command="{Binding AddFilesCommand}"/>
+
+                    </Grid>
+
+                    <Border Background="{DynamicResource WindowCanvasBrush}"
+                            BorderBrush="{DynamicResource InsetStrokeBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="4"
+                            MinHeight="68"
+                            MaxHeight="105">
+
+                        <ScrollViewer>
+                            <ItemsControl ItemsSource="{Binding IncludedFiles}">
+
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:CompileBindings="False">
+
+                                        <Grid ColumnDefinitions="*,Auto"
+                                              Margin="6,3">
+
+                                            <TextBlock Text="{Binding}"
+                                                       ToolTip.Tip="{Binding}"
+                                                       FontSize="12"
+                                                       Foreground="{DynamicResource PrimaryTextBrush}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center"/>
+
+                                            <Button Grid.Column="1"
+                                                    Classes="ghost"
+                                                    Padding="6,4"
+                                                    ToolTip.Tip="Remove file"
+                                                    Command="{Binding $parent[UserControl].DataContext.RemoveFileCommand}"
+                                                    CommandParameter="{Binding}">
+                                                <PathIcon Data="{DynamicResource IconClose}"
+                                                          Width="11"
+                                                          Height="11"
+                                                          Foreground="{DynamicResource MutedTextBrush}"/>
+                                            </Button>
+
+                                        </Grid>
+
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Border>
+
+                </StackPanel>
+            </Border>
+
+            <!-- Actions -->
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="10">
+
+                <Button Grid.Column="0"
+                        Content="Save Configuration"
+                        Classes="primary"
+                        Command="{Binding SaveScheduleCommand}"
+                        IsEnabled="{Binding CanEdit}"
+                        HorizontalAlignment="Stretch"/>
+
+                <Button Grid.Column="1"
+                        Content="Reset"
+                        Classes="secondary"
+                        Command="{Binding ResetFieldsCommand}"
+                        IsEnabled="{Binding CanEdit}"/>
+
+            </Grid>
+
+            <!-- Status -->
+            <Border Classes="inset"
+                    Padding="10,7">
+
+                <TextBlock Text="{Binding StatusMessage}"
+                           FontSize="12"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
+                           TextWrapping="Wrap"/>
+
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

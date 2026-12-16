@@ -1,8 +1,10 @@
-﻿
-using System;
+﻿using System;
+using System.IO;
+using System.Text.Json;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Text;
+using Renci.SshNet;
 
 namespace VaultBridge.Client.Services;
 
@@ -166,6 +168,66 @@ public class CredentialService
             throw new PlatformNotSupportedException(
                 "Windows Credential Manager is only available on Windows."
             );
+        }
+    }
+
+    private readonly string credentialUsername = "appuser";
+    private readonly string credentialPassword = "new2day";
+    public SftpClient ConnectToSftp()
+    {
+        string configPath = Path.Combine(
+            AppContext.BaseDirectory,
+            "appsettings.json"
+        );
+
+        if (!File.Exists(configPath))
+        {
+            throw new FileNotFoundException(
+                "SSH configuration file was not found.",
+                configPath
+            );
+        }
+
+        string json = File.ReadAllText(configPath);
+
+        var settings = JsonSerializer.Deserialize<AppSettings>(
+            json,
+            new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            }
+        );
+
+        var sshConfig = settings?.SambaScan
+            ?? throw new InvalidOperationException(
+                "SSH server configuration is missing."
+            );
+
+        if (string.IsNullOrWhiteSpace(sshConfig.SshHost))
+        {
+            throw new InvalidOperationException(
+                "SSH hostname is not configured."
+            );
+        }
+
+        var sftp = new SftpClient(
+            sshConfig.SshHost,
+            sshConfig.SshPort,
+            credentialUsername,
+            credentialPassword
+        );
+
+        sftp.ConnectionInfo.Timeout = TimeSpan.FromSeconds(15);
+
+        try
+        {
+            sftp.Connect();
+            return sftp;
+        }
+        catch
+        {
+            sftp.Dispose();
+            throw;
         }
     }
 

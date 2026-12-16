@@ -1,48 +1,34 @@
 using System;
-using System.Collections.ObjectModel;
-using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Styling;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
-using VaultBridge.Client.Services;
+using VaultBridge.Client.Models;
+using VaultBridge.Client.ViewModels.Panels;
 
 namespace VaultBridge.Client.ViewModels;
+
 public partial class DashboardViewModel : ViewModelBase
 {
-    [ObservableProperty] private double _drivePercentUsed = 42;
-    [ObservableProperty] private string _driveSpaceLabel = "420 GB / 1000 GB (42%)";
-    [ObservableProperty] private string _errorMessage = string.Empty;
-    [ObservableProperty] private string _userRole = "";
+    public AuthenticatedUser CurrentUser { get; }
 
- public DashboardViewModel(string role)
-    {
-        UserRole = role;
-    }
+    public object CurrentPanel { get; }
 
-    [RelayCommand]
-    private void ActionOne()
-    {
-        ErrorMessage = "Button 1 clicked.";
-    }
+    [ObservableProperty]
+    private double _drivePercentUsed = 42;
 
-    [RelayCommand]
-    private void ActionTwo()
-    {
-        ErrorMessage = "Button 2 clicked.";
-    }
+    [ObservableProperty]
+    private string _driveSpaceLabel = "420 GB / 1000 GB (42%)";
 
-    [RelayCommand]
-    private void ActionThree()
+    public DashboardViewModel(AuthenticatedUser user)
     {
-        ErrorMessage = "Button 3 clicked.";
-    }
+        CurrentUser = user
+            ?? throw new ArgumentNullException(nameof(user));
 
-    [RelayCommand]
-    private void ActionFour()
-    {
-        ErrorMessage = "Button 4 clicked.";
+        CurrentPanel = user.Role.ToLowerInvariant() switch
+        {
+            "admin" => new AdminDashboardViewModel(user),
+            "user" => new UserDashboardViewModel(user),
+
+            _ => throw new InvalidOperationException(
+                $"Unsupported user role: {user.Role}")
+        };
     }
 }

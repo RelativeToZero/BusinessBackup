@@ -1,0 +1,199 @@
+<Styles
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Card -->
+    <Style Selector="Border.card">
+        <Setter Property="Background"
+                Value="{DynamicResource CardBackgroundBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource SurfaceStrokeBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Padding" Value="16"/>
+    </Style>
+
+    <Style Selector="Border.inset">
+        <Setter Property="Background"
+                Value="{DynamicResource InsetBackgroundBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource InsetStrokeBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+
+    <!-- Primary action -->
+    <Style Selector="Button.primary">
+        <Setter Property="Background"
+                Value="{DynamicResource VaultAccentBrush}"/>
+        <Setter Property="Foreground" Value="#0F141B"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="CornerRadius" Value="7"/>
+        <Setter Property="Padding" Value="16,9"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background"
+                Value="{DynamicResource VaultAccentHoverBrush}"/>
+        <Setter Property="Foreground" Value="#0F141B"/>
+    </Style>
+
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background"
+                Value="{DynamicResource VaultAccentPressedBrush}"/>
+        <Setter Property="Foreground" Value="#0F141B"/>
+    </Style>
+
+    <Style Selector="Button.primary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background"
+                Value="{DynamicResource VaultAccentBrush}"/>
+        <Setter Property="Foreground" Value="#0F141B"/>
+        <Setter Property="Opacity" Value="0.45"/>
+    </Style>
+
+    <!-- Secondary action -->
+    <Style Selector="Button.secondary">
+        <Setter Property="Background"
+                Value="{DynamicResource InsetBackgroundBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource PrimaryTextBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource SurfaceStrokeBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="7"/>
+        <Setter Property="Padding" Value="12,7"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="Button.secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background"
+                Value="{DynamicResource CardHoverBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource SurfaceHoverStrokeBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource PrimaryTextBrush}"/>
+    </Style>
+
+    <Style Selector="Button.secondary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background"
+                Value="{DynamicResource CardPressedBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource PrimaryTextBrush}"/>
+    </Style>
+
+    <!-- Quiet secondary action -->
+    <Style Selector="Button.ghost">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource SecondaryTextBrush}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="CornerRadius" Value="7"/>
+        <Setter Property="Padding" Value="8,5"/>
+    </Style>
+
+    <Style Selector="Button.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background"
+                Value="{DynamicResource CardHoverBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource PrimaryTextBrush}"/>
+    </Style>
+
+    <Style Selector="Button.ghost:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background"
+                Value="{DynamicResource CardPressedBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource PrimaryTextBrush}"/>
+    </Style>
+
+    <!-- Dashboard action tiles -->
+    <Style Selector="Button.action-tile">
+        <Setter Property="Background"
+                Value="{DynamicResource CardBackgroundBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource PrimaryTextBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource SurfaceStrokeBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Padding" Value="16"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="MinHeight" Value="90"/>
+    </Style>
+
+    <Style Selector="Button.action-tile:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background"
+                Value="{DynamicResource CardHoverBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource SurfaceHoverStrokeBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource PrimaryTextBrush}"/>
+    </Style>
+
+    <Style Selector="Button.action-tile:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background"
+                Value="{DynamicResource CardPressedBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource VaultAccentBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource PrimaryTextBrush}"/>
+    </Style>
+
+    <Style Selector="Button.action-tile:disabled /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Opacity" Value="0.5"/>
+    </Style>
+
+    <!-- Form inputs inside dashboard panels -->
+    <Style Selector="TextBox.panel-input">
+        <Setter Property="Background"
+                Value="{DynamicResource InsetBackgroundBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource PrimaryTextBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource SurfaceStrokeBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="10,7"/>
+    </Style>
+
+    <Style Selector="TextBox.panel-input:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background"
+                Value="{DynamicResource InsetBackgroundBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource SurfaceHoverStrokeBrush}"/>
+    </Style>
+
+    <Style Selector="TextBox.panel-input:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background"
+                Value="{DynamicResource InsetBackgroundBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource VaultAccentBrush}"/>
+    </Style>
+
+    <Style Selector="ComboBox.panel-input">
+        <Setter Property="Background"
+                Value="{DynamicResource InsetBackgroundBrush}"/>
+        <Setter Property="Foreground"
+                Value="{DynamicResource PrimaryTextBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource SurfaceStrokeBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="6"/>
+    </Style>
+
+    <Style Selector="ComboBox.panel-input:pointerover /template/ Border#Background">
+        <Setter Property="Background"
+                Value="{DynamicResource CardHoverBrush}"/>
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource SurfaceHoverStrokeBrush}"/>
+    </Style>
+
+    <Style Selector="ComboBox.panel-input:disabled">
+        <Setter Property="Opacity" Value="0.45"/>
+    </Style>
+
+</Styles>

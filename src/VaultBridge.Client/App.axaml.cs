@@ -88,11 +88,11 @@ public partial class App : Application
                 };
 
                 // Listen for successful login.
-                loginViewModel.LoginSuccessful += role =>
+                loginViewModel.LoginSuccessful += user =>
                 {
                       var dashboardWindow = new DashboardView
                     {
-                        DataContext = new DashboardViewModel(role),
+                        DataContext = new DashboardViewModel(user),
                     };
 
                     if (dashboardWindow == null)

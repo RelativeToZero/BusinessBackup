@@ -1,0 +1,138 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:VaultBridge.Client.ViewModels.Panels"
+             xmlns:views="clr-namespace:VaultBridge.Client.Views.Panels"
+             x:Class="VaultBridge.Client.Views.Panels.UserDashboardView"
+             x:DataType="vm:UserDashboardViewModel">
+
+    <Grid>
+
+        <!-- Dashboard -->
+        <Grid IsVisible="{Binding !IsScheduleVisible}"
+              RowDefinitions="*,Auto"
+              RowSpacing="14">
+
+            <!-- Action Bar -->
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="*,*,*"
+                  ColumnSpacing="12"
+                  VerticalAlignment="Center">
+
+                <Button Grid.Column="0"
+                        Classes="action-tile"
+                        MinHeight="135"
+                        Command="{Binding SettingsCommand}">
+                    <StackPanel HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="8">
+                        <PathIcon Data="{DynamicResource IconGear}"
+                                  Width="20"
+                                  Height="20"
+                                  HorizontalAlignment="Center"
+                                  Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text="Configuration"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                        <TextBlock Text="Set schedule frequency, time, and day."
+                                   FontSize="11.5"
+                                   Foreground="{DynamicResource MutedTextBrush}"
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Grid.Column="1"
+                        Classes="action-tile"
+                        MinHeight="135"
+                        Command="{Binding ViewStorageCommand}">
+                    <StackPanel HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="8">
+                        <PathIcon Data="{DynamicResource IconFolderPlus}"
+                                  Width="20"
+                                  Height="20"
+                                  HorizontalAlignment="Center"
+                                  Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text="Add Files"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                        <TextBlock Text="Choose extra files to include in backups."
+                                   FontSize="11.5"
+                                   Foreground="{DynamicResource MutedTextBrush}"
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Grid.Column="2"
+                        Classes="action-tile"
+                        MinHeight="135"
+                        Command="{Binding ManualBackupCommand}">
+                    <StackPanel HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="8">
+                        <PathIcon Data="{DynamicResource IconPlay}"
+                                  Width="20"
+                                  Height="20"
+                                  HorizontalAlignment="Center"
+                                  Foreground="{DynamicResource VaultAccentBrush}"/>
+                        <TextBlock Text="Manual Backup"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                        <TextBlock Text="Run local backup scheduler script now."
+                                   FontSize="11.5"
+                                   Foreground="{DynamicResource MutedTextBrush}"
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Button>
+
+            </Grid>
+
+            <!-- Status Banner -->
+            <Border Grid.Row="1"
+                    Classes="inset"
+                    Padding="12,9">
+
+                <TextBlock Text="{Binding StatusMessage}"
+                           FontSize="12"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
+                           TextWrapping="Wrap"/>
+
+            </Border>
+
+        </Grid>
+
+        <!-- Schedule and File Configuration -->
+        <Grid IsVisible="{Binding IsScheduleVisible}"
+              RowDefinitions="Auto,*"
+              RowSpacing="12">
+
+            <Button Grid.Row="0"
+                    Content="←  Back to Dashboard"
+                    Classes="ghost"
+                    Command="{Binding ReturnToDashboardCommand}"
+                    HorizontalAlignment="Left"/>
+
+            <ContentControl Grid.Row="1"
+                            Content="{Binding SchedulePanel}">
+
+                <ContentControl.DataTemplates>
+                    <DataTemplate DataType="vm:ServiceScheduleViewModel">
+                        <views:ServiceScheduleView/>
+                    </DataTemplate>
+                </ContentControl.DataTemplates>
+
+            </ContentControl>
+
+        </Grid>
+
+    </Grid>
+</UserControl>

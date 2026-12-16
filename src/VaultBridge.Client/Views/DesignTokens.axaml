@@ -1,0 +1,45 @@
+
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Surfaces -->
+    <SolidColorBrush x:Key="WindowCanvasBrush" Color="#0F141B"/>
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#171E28"/>
+    <SolidColorBrush x:Key="CardHoverBrush" Color="#1E2734"/>
+    <SolidColorBrush x:Key="CardPressedBrush" Color="#242F3E"/>
+    <SolidColorBrush x:Key="InsetBackgroundBrush" Color="#11161E"/>
+
+    <!-- Borders -->
+    <SolidColorBrush x:Key="SurfaceStrokeBrush" Color="#2B3748"/>
+    <SolidColorBrush x:Key="SurfaceHoverStrokeBrush" Color="#3B4B61"/>
+    <SolidColorBrush x:Key="InsetStrokeBrush" Color="#1F2937"/>
+
+    <!-- Accent -->
+    <SolidColorBrush x:Key="VaultAccentBrush" Color="#14B8A6"/>
+    <SolidColorBrush x:Key="VaultAccentHoverBrush" Color="#2DD4BF"/>
+    <SolidColorBrush x:Key="VaultAccentPressedBrush" Color="#0D9488"/>
+
+    <!-- Text -->
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#F1F5F9"/>
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#CBD5E1"/>
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#94A3B8"/>
+
+    <!-- Status -->
+    <SolidColorBrush x:Key="SuccessBrush" Color="#22C55E"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="#F59E0B"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="#EF4444"/>
+
+    <!-- Existing Fluent resource override -->
+    <SolidColorBrush x:Key="ThemeBorderLowBrush" Color="#2B3748"/>
+
+    <!-- OS-Agnostic Vector Icon Geometries -->
+    <StreamGeometry x:Key="IconGear">M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z</StreamGeometry>
+    <StreamGeometry x:Key="IconFolderPlus">M13,19C13,19.34 13.04,19.67 13.09,20H4A2,2 0 0,1 2,18V6A2,2 0 0,1 4,4H10L12,6H20A2,2 0 0,1 22,8V13.81C21.12,13.3 20.1,13 19,13A6,6 0 0,0 13,19M20,18V15H18V18H15V20H18V23H20V20H23V18H20Z</StreamGeometry>
+    <StreamGeometry x:Key="IconPlay">M8,5.14V19.14L19,12.14L8,5.14Z</StreamGeometry>
+    <StreamGeometry x:Key="IconUsers">M16,13C15.71,13 15.38,13 15.03,13.05C16.19,13.89 17,15 17,16.5V19H23V16.5C23,14.17 18.33,13 16,13M8,13C5.67,13 1,14.17 1,16.5V19H15V16.5C15,14.17 10.33,13 8,13M8,11A3,3 0 0,0 11,8A3,3 0 0,0 8,5A3,3 0 0,0 5,8A3,3 0 0,0 8,11M16,11A3,3 0 0,0 19,8A3,3 0 0,0 16,5A3,3 0 0,0 13,8A3,3 0 0,0 16,11Z</StreamGeometry>
+    <StreamGeometry x:Key="IconArchive">M12,3C7.58,3 4,4.79 4,7C4,9.21 7.58,11 12,11C16.42,11 20,9.21 20,7C20,4.79 16.42,3 12,3M4,9V12C4,14.21 7.58,16 12,16C16.42,16 20,14.21 20,12V9C20,11.21 16.42,13 12,13C7.58,13 4,11.21 4,9M4,14V17C4,19.21 7.58,21 12,21C16.42,21 20,19.21 20,17V14C20,16.21 16.42,18 12,18C7.58,18 4,16.21 4,14Z</StreamGeometry>
+    <StreamGeometry x:Key="IconNetwork">M10,2A1,1 0 0,0 9,3V7A1,1 0 0,0 10,8H11V11H6A2,2 0 0,0 4,13V16H3A1,1 0 0,0 2,17V21A1,1 0 0,0 3,22H7A1,1 0 0,0 8,21V17A1,1 0 0,0 7,16H6V13H11V16H10A1,1 0 0,0 9,17V21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V17A1,1 0 0,0 14,16H13V13H18V16H17A1,1 0 0,0 16,17V21A1,1 0 0,0 17,22H21A1,1 0 0,0 22,21V17A1,1 0 0,0 21,16H20V13A2,2 0 0,0 18,11H13V8H14A1,1 0 0,0 15,7V3A1,1 0 0,0 14,2H10Z</StreamGeometry>
+    <StreamGeometry x:Key="IconClose">M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z</StreamGeometry>
+
+</ResourceDictionary>

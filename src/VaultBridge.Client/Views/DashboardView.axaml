@@ -1,65 +1,105 @@
+
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:VaultBridge.Client.ViewModels"
+        xmlns:panels="clr-namespace:VaultBridge.Client.ViewModels.Panels"
+        xmlns:views="clr-namespace:VaultBridge.Client.Views.Panels"
         x:Class="VaultBridge.Client.Views.DashboardView"
         x:DataType="vm:DashboardViewModel"
-        Title="Dashboard"
-        Width="520" Height="380"
-        CanResize="False"
-        WindowStartupLocation="CenterScreen">
+        Title="Backup Hub - Dashboard"
+        Width="760"
+        Height="540"
+        CanResize="false"
+        MinWidth="680"
+        MinHeight="500"
+        WindowStartupLocation="CenterScreen"
+        RequestedThemeVariant="Dark"
+        Background="{DynamicResource WindowCanvasBrush}">
 
-    <Grid RowDefinitions="Auto, Auto, *" Margin="20" RowSpacing="16">
+    <Window.DataTemplates>
+        <DataTemplate DataType="{x:Type panels:UserDashboardViewModel}">
+            <views:UserDashboardView/>
+        </DataTemplate>
 
-        <!-- Drive Space Meter -->
-        <StackPanel Grid.Row="0" Spacing="6">
-            <Grid ColumnDefinitions="*, Auto">
-                <TextBlock Text="Backup Drive Space" FontWeight="SemiBold" />
-                <TextBlock Grid.Column="1" Text="{Binding DriveSpaceLabel}" />
-            </Grid>
-            <ProgressBar Minimum="0"
-                         Maximum="100"
-                         Value="{Binding DrivePercentUsed}"
-                         Height="18" />
-        </StackPanel>
+        <DataTemplate DataType="{x:Type panels:AdminDashboardViewModel}">
+            <views:AdminDashboardView/>
+        </DataTemplate>
+    </Window.DataTemplates>
 
-        <!-- Four Static Buttons -->
-        <UniformGrid Grid.Row="1" Columns="2" Rows="2">
-            <Button Content="Action 1"
-                    Command="{Binding ActionOneCommand}"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Center"
-                    Margin="0,0,6,6" Padding="12" />
+    <Grid RowDefinitions="Auto, *, Auto"
+          Margin="16"
+          RowSpacing="12">
 
-            <Button Content="Action 2"
-                    Command="{Binding ActionTwoCommand}"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Center"
-                    Margin="6,0,0,6" Padding="12" />
+        <!-- Drive Space Telemetry -->
+        <Border Grid.Row="0"
+                Classes="card">
 
-            <Button Content="Action 3"
-                    Command="{Binding ActionThreeCommand}"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Center"
-                    Margin="0,6,6,0" Padding="12" />
+            <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*, Auto">
+                    <TextBlock Text="BACKUP DRIVE SPACE"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               VerticalAlignment="Center"/>
 
-            <Button Content="Action 4"
-                    Command="{Binding ActionFourCommand}"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Center"
-                    Margin="6,6,0,0" Padding="12" />
-        </UniformGrid>
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding DriveSpaceLabel}"
+                               FontSize="12"
+                               Foreground="{DynamicResource MutedTextBrush}"
+                               VerticalAlignment="Center"/>
+                </Grid>
 
-        <!-- Error / Status Box -->
+                <ProgressBar Minimum="0"
+                             Maximum="100"
+                             Value="{Binding DrivePercentUsed}"
+                             Height="7"
+                             CornerRadius="4"
+                             Background="{DynamicResource InsetBackgroundBrush}"
+                             Foreground="{DynamicResource VaultAccentBrush}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Role-Specific Dashboard -->
+        <Border Grid.Row="1"
+                Classes="card">
+
+            <ContentControl Content="{Binding CurrentPanel}"/>
+
+        </Border>
+
+        <!-- Current User Footer -->
         <Border Grid.Row="2"
-                BorderBrush="#444444"
+                Background="{DynamicResource InsetBackgroundBrush}"
+                BorderBrush="{DynamicResource InsetStrokeBrush}"
                 BorderThickness="1"
-                CornerRadius="4"
-                Padding="10">
-            <ScrollViewer>
-                <SelectableTextBlock Text="{Binding ErrorMessage}"
-                                     TextWrapping="Wrap"
-                                     FontFamily="Monospace" />
-            </ScrollViewer>
+                CornerRadius="8"
+                Padding="10,7">
+
+            <Grid ColumnDefinitions="*, Auto">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8"
+                            VerticalAlignment="Center">
+
+                    <TextBlock Text="{Binding CurrentUser.Username}"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource PrimaryTextBrush}"/>
+
+                    <TextBlock Text="·"
+                               Foreground="{DynamicResource MutedTextBrush}"/>
+
+                    <TextBlock Text="{Binding CurrentUser.Role}"
+                               FontSize="11"
+                               Foreground="{DynamicResource MutedTextBrush}"/>
+                </StackPanel>
+
+                <TextBlock Grid.Column="1"
+                           Text="BACKUP HUB"
+                           FontSize="10"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource MutedTextBrush}"
+                           VerticalAlignment="Center"/>
+            </Grid>
         </Border>
 
     </Grid>
