@@ -18,8 +18,6 @@
         x:DataType="vm:LoginViewModel"
         Background="{DynamicResource WindowCanvasBrush}">
 
-
-
     <DockPanel Margin="10">
 
         <!-- TOP -->
@@ -28,14 +26,15 @@
                    HorizontalAlignment="Center"
                    Margin="0 10 0 20"
                    FontSize="26"
-                   FontWeight="Medium" />
+                   FontWeight="Medium"
+                   Foreground="{DynamicResource PrimaryTextBrush}" />
 
         <!-- BOTTOM -->
         <StackPanel DockPanel.Dock="Bottom">
 
             <TextBlock Text="{Binding ErrorMessage}"
                        HorizontalAlignment="Center"
-                       Foreground="IndianRed"
+                       Foreground="{DynamicResource DangerBrush}"
                        FontSize="16"
                        TextWrapping="Wrap"
                        TextAlignment="Center" />
@@ -43,10 +42,13 @@
             <TextBlock Text="Logging in..."
                        HorizontalAlignment="Center"
                        IsVisible="{Binding IsBusy}"
-                       Margin="0 5" />
+                       Margin="0 5"
+                       Foreground="{DynamicResource SecondaryTextBrush}" />
 
             <Button Content="LOGIN"
-                    Background="{DynamicResource InsetBackgroundBrush}"
+                    Background="{DynamicResource VaultAccentBrush}"
+                    Foreground="#0F141B"
+                    BorderBrush="{DynamicResource VaultAccentBrush}"
                     HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Center"
                     VerticalContentAlignment="Center"
@@ -70,6 +72,9 @@
                      AcceptsReturn="False"
                      FontSize="16"
                      MaxLines="1"
+                     Background="{DynamicResource InsetBackgroundBrush}"
+                     Foreground="{DynamicResource PrimaryTextBrush}"
+                     BorderBrush="{DynamicResource SurfaceStrokeBrush}"
                      Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" />
 
             <TextBox Padding="10"
@@ -80,6 +85,9 @@
                      AcceptsReturn="False"
                      FontSize="16"
                      MaxLines="1"
+                     Background="{DynamicResource InsetBackgroundBrush}"
+                     Foreground="{DynamicResource PrimaryTextBrush}"
+                     BorderBrush="{DynamicResource SurfaceStrokeBrush}"
                      Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}"
                      PasswordChar="*" />
 
