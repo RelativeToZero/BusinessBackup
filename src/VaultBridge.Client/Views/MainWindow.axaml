@@ -11,8 +11,9 @@
         x:Class="VaultBridge.Client.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="VaultBridge.Client"
-        Background="#e5e5e5">
+        Title="Backup Hub - Splash Screen"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowCanvasBrush}">
     <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
@@ -25,12 +26,12 @@
                HorizontalAlignment="Center"
                VerticalAlignment="Center" 
                FontSize="30"
-               Foreground="#484848"
+               Foreground="{DynamicResource PrimaryTextBrush}"
                FontWeight="Bold"
                >Backup Hub</Label>
         <Label Grid.Row="2"
                Grid.Column="0"
-               Foreground="#484848"
+               Foreground="{DynamicResource SecondaryTextBrush}"
                Content="{Binding StartupMessage}"
                HorizontalAlignment="Center"
                VerticalAlignment="Center"

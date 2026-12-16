@@ -11,7 +11,9 @@
         Height="600"
         MinWidth="550"
         MinHeight="450"
-        WindowStartupLocation="CenterOwner">
+        RequestedThemeVariant="Dark"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource WindowCanvasBrush}">
 
     <Grid RowDefinitions="Auto,Auto,Auto,*,Auto"
           Margin="20"
